@@ -220,7 +220,8 @@ def run_setup(*, api_key, org, env_path, ids_path, artifacts_dir, prereg_path, a
             out = found or cli(["environment", "create", env, "--project", PROJECT_NAME])
             remember({ck: _pick(out, "api_key", what="environment create")})   # api_key = client-side key
         if not dotenv.get(sk):
-            out = cli(["environment", "key", "create", env, "--name", "replay"])
+            # live CLI v2 needs the project here too ("Error: no project")
+            out = cli(["environment", "key", "create", env, "--name", "replay", "--project", PROJECT_NAME])
             remember({sk: _pick(out, "key", what="environment key create")})   # `ser.` key, shown once
 
     first_client = dotenv[_env_key_names(envs[0])[0]]
