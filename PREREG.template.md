@@ -104,6 +104,10 @@ distribution, `bucket_hours` = {{bucket_hours}}). It is visible and descriptive,
 - Reported, not part of the decision: SRM (block sign-flip p-value on per-block arm imbalance
   (plus the naive chi-squared, labelled as such)), accepted fraction per arm (about 1/K), per-campaign breakdown
   (exploratory), the optional peeking illustration (exploratory).
+- Two further analyses are declared EXPLORATORY and are not decision inputs: (a) a covariate-balance
+  table between the two arms (accepted rows per campaign, position, hour of day and item), and
+  (b) a peeking illustration on the A/A permutations, showing how often `ci_low > 0` would have
+  appeared at any interim look. Neither can change the section 6 decision rule.
 
 ## 10. Deviations policy
 Any deviation from this plan is logged in section 11 with the reason, before results are read.
