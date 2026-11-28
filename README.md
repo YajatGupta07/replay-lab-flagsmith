@@ -138,7 +138,7 @@ See [LIMITATIONS.md](LIMITATIONS.md): offline replay, impressions rather than pe
 
 ## Dataset licence and citation
 
-Data: Open Bandit Dataset, ZOZO, Inc., licensed CC BY 4.0. It is **not redistributed** here; download it from the [official source](https://research.zozo.com/data.html). Code in this repo: MIT ([LICENSE](LICENSE)). Citations: [CITATION.md](CITATION.md).
+Data: Open Bandit Dataset, ZOZO, Inc., licensed CC BY 4.0. The raw dataset is **not redistributed** here; download it from the [official source](https://research.zozo.com/data.html). The committed `results/mirror_*.csv` files hold only a derived per-accepted-row record (hashed shopper id, row id, timestamp, position, item, variant, click), which CC BY 4.0 permits with attribution. Code in this repo: MIT ([LICENSE](LICENSE)). Citations: [CITATION.md](CITATION.md).
 
 ## Built with
 

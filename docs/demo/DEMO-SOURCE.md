@@ -4,7 +4,7 @@
 
 **Judging weight:** the video is about **25% of the score** ("Demo video: does it clearly show the problem, what you built and how Flagsmith fits in?"). It also shapes how judges perceive the other three criteria: Use of Flagsmith, Impact and Creativity.
 
-> **Status note (2026-11-28):** all code is built (Tasks 1–11, 245 tests). The live run on real data and Flagsmith hasn't happened yet, so every result number below is a **placeholder `⟨…⟩`**, to be filled after the run. Never put a number in the video that the run didn't produce.
+> **Status note (2026-11-28):** all code is built (Tasks 1–12, 300 tests). The live run on real data and Flagsmith hasn't happened yet, so every result number below is a **placeholder `⟨…⟩`**, to be filled after the run. Never put a number in the video that the run didn't produce.
 
 ---
 
@@ -14,7 +14,7 @@
 **Track:** Toggle Wars, Track 01 "Test Something Real" (WeMakeDevs × Flagsmith)
 
 **One-liner:**
-> *"Most teams fake their users. I ran a real Flagsmith experiment on real shoppers' recorded clicks, and proved the method predicts what actually happened when an algorithm went live."*
+> *"Most teams fake their users. I ran a real Flagsmith experiment on real shoppers' recorded clicks, and checked whether the method predicts what actually happened when an algorithm went live. ⟨Say \"it predicted\" only if the validation passed; otherwise say what it showed.⟩"*
 
 **Thirty-second version:**
 - A/B tests need users. Hackathon teams don't have any, so almost everyone scripts fake visitors. But **the script decides the result**: if you code "version B converts at 40%", Flagsmith will happily tell you B wins.
@@ -84,7 +84,7 @@ This is the "**Use of Flagsmith**" criterion. The organisers say: *"Delete Flags
 1. **Assignment.** Flagsmith's experiment splits every replayed shopper about 50/50. We read the variant with the Python SDK's **local evaluation**, which honours the experiment's rollout segment.
 2. **Exposures.** `track_exposure_event` for every accepted shopper, **sent before the conversion**.
 3. **Conversions.** `track_event("rec_click")` for every real click.
-4. **Inference.** **Flagsmith's own engine** computes lift, the 95% interval and chance to win. Our code **reproduces Flagsmith's formula to 1e-6**, proving we understand it rather than treating it as a black box.
+4. **Inference.** **Flagsmith's own engine** computes lift, the 95% interval and chance to win. Our code recomputes Flagsmith's formula and reports whether it matches to 1e-6 (`formula_matches_flagsmith`, known only after the live read); say "matches" only if it does.
 5. **Remote config: the ranker lives in Flagsmith.** The smart ranker's parameters are stored in a **`smart_ranker_params` remote-config flag**. The replay reads them **from Flagsmith** and checks their SHA-256 against the pre-registration at the start and the end.
    - **The line:** *"The experiment flag decides **who** gets the ranker; the remote-config flag decides **what** the ranker is."*
 6. **Environments.** `experiment`, `validation` and `sandbox`, kept separate so real and test data never mix.
@@ -106,7 +106,7 @@ This is the "**Use of Flagsmith**" criterion. The organisers say: *"Delete Flags
 | **Tag-before-start check** | The main replay refuses unless the tag's commit time is earlier than Flagsmith's experiment start; `decision.json` stores both times, the remote tag sha and a code-change flag | Shows the tag's commit time precedes the experiment start | `replay_lab/replay.py`, `analysis.prereg_evidence` |
 | **Hash-locked ranker** | The ranker parameters' SHA-256 lives in PREREG, the Flagsmith flag and the artifact, and all three must match | Nobody can swap the model mid-test | `artifacts.py`, `replay.py` |
 | **PREREG text in Flagsmith** | The experiment's hypothesis field holds PREREG §1 plus the commit SHA | The pre-registration is visible inside Flagsmith | `flagsmith_setup.py` |
-| **Validation against reality** | The replayed BTS copy must land within ±10% of BTS's *real live* result, and must be distinguishable from random | Proves the method predicts reality | `analysis.validation_report` |
+| **Validation against reality** | The replayed BTS copy must land within ±10% of BTS's *real live* result, and must be distinguishable from random | Tests whether the method predicts reality (⟨passed / failed⟩ after the run) | `analysis.validation_report` |
 | **A/A study** | 1,000 block-level permutations show the decision rule's real false-positive rate | Shows the stats were tested for false alarms | `analysis.aa_study` |
 | **Sample-ratio check** | Sign-flip test on per-block imbalance catches a broken 50/50 split | Catches pipeline bugs | `analysis` |
 | **Time-block bootstrap** | Accounts for cached slates (rows correlated within 10 minutes) | Honest error bars | `stats.py` |
@@ -129,7 +129,7 @@ This is the "**Use of Flagsmith**" criterion. The organisers say: *"Delete Flags
 4. BTS predicted by full-data IPW: `⟨IPW CTR⟩`, with a ±10% band around the truth
 
 **Narration:**
-> "My pipeline predicted ⟨IPW⟩. The real algorithm, running live on real users, got ⟨live⟩. That's ⟨x⟩% off, within the ±10% the original researchers achieved, and clearly different from random. So when I tell you what my ranker would do, you can trust it."
+> "My pipeline predicted ⟨IPW⟩. The real algorithm, running live on real users, got ⟨live⟩. That's ⟨x⟩% off, within the ±10% the original researchers achieved, and clearly different from random. ⟨If V1–V3 passed: so the method's prediction for my ranker is credible. If not: say what failed and what that limits.⟩"
 
 **If V2 misses:**
 > "My prediction was ⟨y⟩% off. Here's why: the live algorithm kept learning during the week. That limitation is documented."
@@ -175,7 +175,7 @@ Honesty is part of the Track 01 checklist ("results you can explain").
 - **Validation:** the hero chart.
 
 **Engineering quality**
-- 245 automated tests, test-first, with every task independently reviewed.
+- 300 automated tests, test-first, with every task independently reviewed.
 - Spec, design, amendment and research notes, all committed.
 
 ---
@@ -268,6 +268,6 @@ Honesty is part of the Track 01 checklist ("results you can explain").
 | `docs/superpowers/specs/` | Design, build spec, **amendment 1** (binding) |
 | `docs/research/` | Dataset, Flagsmith internals, replay statistics, hackathon research |
 | `docs/reviews/` | Whole-project review, additions research |
-| `replay_lab/`, `scripts/`, `app/`, `tests/` | The code (245 tests) |
+| `replay_lab/`, `scripts/`, `app/`, `tests/` | The code (300 tests) |
 | `PREREG.template.md` | Pre-registration template |
 | `results/`, `artifacts/` | Filled by the live run (numbers for this doc) |

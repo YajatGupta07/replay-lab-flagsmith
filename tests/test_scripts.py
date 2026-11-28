@@ -288,3 +288,15 @@ def test_script_11_main_refuses_to_start_when_sdk_lacks_params(tmp_path, monkeyp
     assert started == ["main"]
     mod.main(["validation"], api=object(), fs=Closable(env_flag=_env_flag(None)))   # no params check
     assert started == ["main", "validation"]
+
+
+def test_all_dry_skips_env_files(tmp_path):
+    """M7: .env and leftovers like .env.tmp must never be copied into the throwaway repo."""
+    mod = _load("all_dry")
+    src, dst = tmp_path / "src", tmp_path / "dst"
+    src.mkdir()
+    for n in (".env", ".env.tmp", "keep.py"):
+        (src / n).write_text("x")
+    import shutil
+    shutil.copytree(src, dst, ignore=mod.SKIP)
+    assert [p.name for p in dst.iterdir()] == ["keep.py"]

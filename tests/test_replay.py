@@ -654,3 +654,15 @@ def test_script_aa_live_path_with_fake_client(planted, outdirs, monkeypatch):
                                                     for c in exposures)
     assert sum(c[0] == "event" for c in fs.calls) == sum(stats.clicks_by_variant.values())
     assert fs.calls[-1][0] == "close" and (config.RESULTS_DIR / "checkpoint_aa.json").exists()
+
+
+def test_guard_failure_on_first_row_leaves_no_checkpoint(tmp_path):
+    """M4: a guard that raises while the first row is read (PreregRequired) must not leave a stray checkpoint."""
+    from replay_lab.guards import PreregRequired
+
+    def rows():
+        raise PreregRequired("no tag")
+        yield
+    with pytest.raises(PreregRequired):
+        run(tmp_path, rows=rows())
+    assert not (tmp_path / "ckpt_r.json").exists() and not (tmp_path / "mirror_r.csv").exists()

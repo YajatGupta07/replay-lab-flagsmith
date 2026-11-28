@@ -18,7 +18,7 @@ import zipfile
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
-SKIP = shutil.ignore_patterns(".git", ".venv", ".env", "data", "results", "artifacts", "reports",
+SKIP = shutil.ignore_patterns(".git", ".venv", ".env*", "data", "results", "artifacts", "reports",
                               "research_notes", ".superpowers", "docs", "__pycache__", ".pytest_cache")
 STAGES = [["scripts/01_build_parquet.py", "{zip}"], ["scripts/02_day0_checks.py"], ["scripts/03_fit_smart.py"],
           *[["scripts/20_replay.py", "--experiment", run, "--dry-run"] for run in ("sandbox", "aa", "validation", "main")]]

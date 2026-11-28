@@ -32,6 +32,7 @@ import subprocess
 import time
 from collections.abc import Callable, Iterable, Iterator
 from dataclasses import asdict, dataclass, field
+from itertools import chain
 from pathlib import Path
 from typing import Protocol
 
@@ -509,9 +510,11 @@ def replay(rows: Iterable[ReplayRow], spec: RunSpec, control: Policy, treatment:
     mirror_rows = state["mirror_rows"] if state else 0
     identifier_rows = state.get("identifier_rows", 0) if state else 0
     last_saved = resume
+    it = iter(rows)
+    first = next(it, None)                        # a guard failure (PreregRequired) must surface before any file is written
     save(False)                                   # records started_at; points at the last flushed row
     since_flush = 0
-    for row in rows:
+    for row in (it if first is None else chain([first], it)):
         key = _sort_key(row)
         if resume is not None and key <= resume:
             continue

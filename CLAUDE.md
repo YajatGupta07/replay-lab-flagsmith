@@ -6,7 +6,7 @@ Python 3.11 project (uv) that replays recorded shoppers from the Open Bandit Dat
 through a Flagsmith A/B experiment and compares Flagsmith's results with a local cross-check.
 
 ## Layout
-- `replay_lab/` package: `config.py`, `guards.py`, `data.py`, `stats.py`, `policies.py`, `day0.py`, `fitting.py`, `artifacts.py` (done); `flagsmith_api.py`, `probe.py`, `replay.py`, `analysis.py` (Tasks 6–9, not yet written).
+- `replay_lab/` package: `config.py`, `guards.py`, `data.py`, `stats.py`, `policies.py`, `day0.py`, `fitting.py`, `artifacts.py`, `flagsmith_api.py`, `flagsmith_setup.py`, `probe.py`, `replay.py`, `replay_io.py`, `analysis.py`, `ship.py` (all exist).
 - `scripts/` numbered pipeline steps; `app/` Streamlit explorer; `tests/`; `artifacts/` and `results/` (committed); `data/` (gitignored).
 - Spec: `docs/superpowers/specs/2026-11-28-replay-lab-build-spec.md`; plan: `docs/superpowers/plans/`.
 
