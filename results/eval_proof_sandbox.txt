@@ -1,0 +1,14 @@
+flagsmith eval rec_strategy_sbx proof (before Complete); transient, never --persist
+arm	identifier	identity_sha	expected	got	match
+control	sbx-180	99506fc47cd64f03	control	control	ok
+control	sbx-134	9651ad9fb1be540f	control	control	ok
+control	sbx-542	07983aa9fabf6a79	control	control	ok
+control	sbx-120	93e0bf97de62b4a9	control	control	ok
+control	sbx-268	57d0bc5c605f51cb	control	control	ok
+smart	sbx-575	48d6e1be93ae1b23	smart	smart	ok
+smart	sbx-597	d86a59c39a8120b8	smart	smart	ok
+smart	sbx-441	edb5ff11caf6cb9c	smart	smart	ok
+smart	sbx-467	8d18273c86417637	smart	smart	ok
+smart	sbx-333	306faf0f26cf0bec	smart	smart	ok
+10/10 matched the mirror variant
+RESULT: PASS

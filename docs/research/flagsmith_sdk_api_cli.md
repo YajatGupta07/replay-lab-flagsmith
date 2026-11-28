@@ -258,7 +258,7 @@ flagsmith api api/v1/projects/ -F name="Acme" -F organisation=13                
 flagsmith api --sdk api/v1/flags/                                                 # SDK API with env key
 ```
 - `api` flags (`api.go` L281-290): `-X/--method` (default GET; POST implied when `--input` or `-F/-f` is given), `-F/--field k=v` (typed: bool/null/number/string), `-f/--raw-field`, `--input <file>|-` (**a file path, not `@file`**), `-H/--header`, `-i/--include`, `--sdk`. `--input` cannot be combined with `-F/-f`.
-- `eval` output with `--json`: `{"$schema": ".../sdk/evaluation-result.json", "flags": {name: {name, enabled, value, reason, variant}}}`. For a single feature it shows that flag (`evaluate.go` L39-70, L104-170, L266-276, L358-365). It is evaluated through the Go SDK against Edge with `Transient: !persist`.
+- `eval` output with `--json`: `{"$schema": ".../sdk/evaluation-result.json", "flags": {name: {name, enabled, value, reason, variant}}}`. For a single feature it prints **only the bare flag object** `{name, enabled, value, reason, variant}` (verified live with CLI v2.0.0, 2026-11-28) (`evaluate.go` L39-70, L104-170, L266-276, L358-365). It is evaluated through the Go SDK against Edge with `Transient: !persist`.
 - Variant keys: the agent prompt says `--variants` on `feature create` "can't set keys"; use `feature variant add --key`. Related bug #9154: the API drops `key` when creating a feature with `multivariate_options`.
 
 ---

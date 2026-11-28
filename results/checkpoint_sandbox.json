@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "counters": {
+    "accepted": 525,
+    "accepted_by_variant": {
+      "control": 274,
+      "smart": 251
+    },
+    "clicks_by_variant": {
+      "control": 52,
+      "smart": 78
+    },
+    "evaluated": 1000,
+    "rejected_assigned": 475,
+    "rejected_prefilter": 0,
+    "scanned": 1000,
+    "scanned_by_campaign": {
+      "sandbox": 1000
+    }
+  },
+  "identifier_rows": 525,
+  "last_row_key": [
+    "sandbox",
+    999
+  ],
+  "last_ts": "2019-11-24T00:16:39+00:00",
+  "mirror_rows": 525,
+  "started_at": "2026-11-28T23:16:55.451919+00:00",
+  "updated_at": "2026-11-28T23:16:56.915153+00:00"
+}

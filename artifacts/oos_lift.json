@@ -1,0 +1,97 @@
+{
+  "by_campaign": {
+    "all": {
+      "ci_method": "time-block bootstrap, 10-minute blocks, B=2000, seed=20261128",
+      "draws_used": 2000,
+      "estimator": "self-normalised IPW, logged propensity clipped below at 0.0001",
+      "eval_rows": {
+        "all": 1643012
+      },
+      "indicative": true,
+      "lift": 0.380144552374861,
+      "lift_ci": [
+        0.13817063229251847,
+        0.6787246549066551
+      ],
+      "m": {
+        "all": 3.497027613024324
+      },
+      "n_blocks": 144,
+      "note": "indicative only: BTS propensities are noisy",
+      "v_random": 0.00417567101458926,
+      "v_smart": 0.005763029603294976
+    },
+    "men": {
+      "ci_method": "time-block bootstrap, 10-minute blocks, B=2000, seed=20261128",
+      "draws_used": 2000,
+      "estimator": "self-normalised IPW, logged propensity clipped below at 0.0001",
+      "eval_rows": {
+        "men": 565802
+      },
+      "indicative": true,
+      "lift": 0.47948247066732796,
+      "lift_ci": [
+        0.14042231619899737,
+        0.9178740513987427
+      ],
+      "m": {
+        "men": 12.704429271673135
+      },
+      "n_blocks": 144,
+      "note": "indicative only: BTS propensities are noisy",
+      "v_random": 0.005833545304395696,
+      "v_smart": 0.008630628019697134
+    },
+    "women": {
+      "ci_method": "time-block bootstrap, 10-minute blocks, B=2000, seed=20261128",
+      "draws_used": 2000,
+      "estimator": "self-normalised IPW, logged propensity clipped below at 0.0001",
+      "eval_rows": {
+        "women": 1035552
+      },
+      "indicative": true,
+      "lift": 0.6652745045126573,
+      "lift_ci": [
+        0.41935256772950374,
+        0.9430856697114927
+      ],
+      "m": {
+        "women": 32.28581863168512
+      },
+      "n_blocks": 144,
+      "note": "indicative only: BTS propensities are noisy",
+      "v_random": 0.004832893850844707,
+      "v_smart": 0.008048094912827687
+    }
+  },
+  "pooled": {
+    "ci_method": "time-block bootstrap, 10-minute blocks, B=2000, seed=20261128",
+    "draws_used": 2000,
+    "estimator": "self-normalised IPW, logged propensity clipped below at 0.0001",
+    "eval_rows": {
+      "all": 1643012,
+      "men": 565802,
+      "women": 1035552
+    },
+    "indicative": true,
+    "lift": 0.520062013561452,
+    "lift_ci": [
+      0.35236911806712445,
+      0.7100649677929731
+    ],
+    "m": {
+      "all": 3.497027613024324,
+      "men": 12.704429271673135,
+      "women": 32.28581863168512
+    },
+    "n_blocks": 144,
+    "note": "indicative only: BTS propensities are noisy",
+    "v_random": 0.004874280599258863,
+    "v_smart": 0.007409208782372948
+  },
+  "weights": {
+    "all": 17179.0875,
+    "men": 13322.029411764706,
+    "women": 18795.32608695652
+  }
+}

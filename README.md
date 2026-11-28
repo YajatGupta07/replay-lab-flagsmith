@@ -30,7 +30,7 @@ flowchart LR
     E --> G["Flagsmith computes lift,<br/>95% interval, chance to win"]
 ```
 
-**Proof that the method works.** The same week, the shop also ran a learning algorithm (Bernoulli Thompson Sampling, "BTS") live on other shoppers, so its real CTR is known. We replay a copy of BTS through the same pipeline and check that the prediction lands within 10% of what really happened, and is clearly different from random.
+**Proof that the method works.** The same week, the shop also ran a learning algorithm (Bernoulli Thompson Sampling, "BTS") live on other shoppers, so its real CTR is known. We replay a copy of BTS through Flagsmith and compare its CTR with what really happened (descriptive). Separately, a local IPW estimate of BTS over the random log must land within 10% of the live CTR, with an interval clearly different from random.
 
 ## Honesty box (read this before the numbers)
 
@@ -83,7 +83,7 @@ All values are filled from `results/decision.json`, `results/validation.json` an
 | A/A false-positive rate | ⟨aa_fpr⟩ |
 | Sample-ratio check | ⟨srm_p⟩ |
 
-**Validation** (BTS replayed through Flagsmith vs BTS's real live CTR): predicted ⟨IPW CTR⟩ vs live ⟨BTS live CTR⟩, ⟨x⟩% off (target: within 10%).
+**Validation** (local IPW estimate of BTS from the random log vs BTS's real live CTR): predicted ⟨IPW CTR⟩ vs live ⟨BTS live CTR⟩, ⟨x⟩% off (target: within 10%). The Flagsmith `bts_replica` replay CTR is shown alongside, descriptive only.
 
 ![Validation chart](results/validation_chart.png) <!-- appears after the live run -->
 
