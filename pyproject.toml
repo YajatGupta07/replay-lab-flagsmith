@@ -1,0 +1,31 @@
+[project]
+name = "replay-lab"
+version = "0.1.0"
+description = "Replay recorded shoppers from the Open Bandit Dataset through a Flagsmith A/B experiment."
+readme = "README.md"
+requires-python = ">=3.11,<3.12"
+license = { text = "MIT" }
+dependencies = [
+    "flagsmith>=6.6.0,<7",
+    "duckdb>=1.1",
+    "pyarrow",
+    "pandas",
+    "numpy",
+    "scipy",
+    "requests",
+    "python-dotenv",
+    "streamlit",
+    "altair",
+    "tqdm",
+    "vl-convert-python>=1.9.0.post1",
+]
+
+[dependency-groups]
+dev = ["pytest"]
+
+[tool.uv]
+package = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

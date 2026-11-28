@@ -1,0 +1,14 @@
+.superpowers/
+.env
+data/
+*.parquet
+.venv/
+__pycache__/
+.pytest_cache/
+reports/
+research_notes/
+# key temp files (write_env_keys writes .env.tmp then renames it) and DuckDB's spill directory
+.env.tmp
+.env.*.tmp
+*.tmp/
+.tmp/
