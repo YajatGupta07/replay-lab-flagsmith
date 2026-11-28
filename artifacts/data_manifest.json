@@ -1,0 +1,34 @@
+{
+  "parquet": {
+    "bts_all": {
+      "expected_approx": 12170000,
+      "row_count": 12357200
+    },
+    "bts_men": {
+      "expected_approx": 4077727,
+      "row_count": 4077727
+    },
+    "bts_women": {
+      "expected_approx": 7765497,
+      "row_count": 7765497
+    },
+    "random_all": {
+      "expected_approx": 1374327,
+      "row_count": 1374327
+    },
+    "random_men": {
+      "expected_approx": 452949,
+      "row_count": 452949
+    },
+    "random_women": {
+      "expected_approx": 864585,
+      "row_count": 864585
+    }
+  },
+  "zip": {
+    "bytes": 412931917,
+    "file": "open_bandit_dataset.zip",
+    "sha256": "e8ec18196582a5937381a1776382ca940689b90a18d2dcd1fb635be6df614d78",
+    "url": "https://research.zozo.com/data_release/open_bandit_dataset.zip"
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "bts_rows": 12357200,
+  "bucket_hours": 1,
+  "buckets": 168,
+  "parquet": "bts_hourly_dist.parquet",
+  "table_rows": 33287,
+  "window": [
+    "2019-11-24",
+    "2019-12-01"
+  ]
+}

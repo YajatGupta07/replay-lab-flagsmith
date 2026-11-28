@@ -15,17 +15,20 @@
   - The decision is pre-registered in a git tag.
 - **Deadline:** submissions close **2026-11-29, 20:00 IST**. We need a public repo, a README, and a short demo video.
 - **State:**
-  - **Code:** complete and reviewed many times. **300 tests pass.** `make all-dry` passes.
+  - **Code:** complete and reviewed many times (latest: `docs/reviews/verification-4.md`). **304 tests pass.** `make all-dry` passes.
   - **Repo:** public at https://github.com/YajatGupta07/replay-lab-flagsmith (`main`).
   - **Live Flagsmith setup:** done in org **BitX**. Environments, warehouses, flags and the side experiments exist.
+  - **Done 2026-11-29 (update 4):**
+    - sandbox rehearsal, partly: experiment 1823 started, replayed (525 accepted), Flagsmith n/sum equal the mirror exactly, Edge-vs-SDK eval proof PASS 10/10 (after fixing `ship.eval_identity` for the CLI's bare-object output);
+    - `Z_95` changed from 1.96 to `norm.ppf(0.975)`: Flagsmith uses the exact value, and 1.96 missed its live CI by about 1e-5 (verification-4 I1);
+    - artifacts store bare filenames, not absolute local paths;
+    - data downloaded, Parquet built (all six row counts match the paper), day-0 checks D1–D9 PASS, smart ranker fitted (indicative out-of-sample lift +52%).
   - **Not done:**
-    - no real data downloaded yet;
-    - no `prereg` tag yet;
-    - no experiment started;
-    - no results;
-    - no video;
-    - not submitted.
-- **Next action:** the **sandbox rehearsal** (§6, step 1).
+    - sandbox: `__future__` flag-value write, Complete + `is_final`, `eval` after Complete, Usage/quota check (Yajat);
+    - no `PREREG.md`, no `prereg` tag yet;
+    - aa / validation / main not started; no results;
+    - no video; not submitted.
+- **Next action:** finish the sandbox rehearsal (Complete needs Yajat's OK), then §6 step 3 (`04_power_and_prereg.py`). §6 step 2 is done.
 
 ---
 
