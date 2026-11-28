@@ -541,3 +541,35 @@ uv run python scripts/04_power_and_prereg.py     # then Yajat reviews PREREG.md,
 9. Scrub personal details, make the repo public, record the video, submit.
 
 **Yajat's stop rules:** stop and report when the 5-hour window reaches 75% or the weekly limit reaches 70%.
+
+---
+
+## Status update 3 (2026-11-29; supersedes earlier status sections)
+
+- **Public repo:** https://github.com/YajatGupta07/replay-lab-flagsmith (branch `main`, clean history, no co-author lines). The old private repo `YajatGupta07/replay-lab` is kept as the `private` remote and holds the full build history. Local `origin` is the public repo.
+- **Code:** all pre-tag fixes are done:
+  - I2: script 11 verifies the ranker params through the SDK before starting `main`.
+  - I3: analysis and Complete refuse to run on an incomplete replay.
+  - I1: `41_eval_proof.py --phase sandbox` checks Edge `eval` against the local assignment.
+  - `row_id` is added to the mirror.
+  - The exploratory items in PREREG are declared.
+
+  **300 tests pass**, and `make all-dry` is OK. Commits: `12cf954`..`449bd46`.
+- **Flagsmith (live, in org BitX):**
+  - project 57022;
+  - environments `experiment`, `validation`, `sandbox`, with all keys in `.env`;
+  - warehouses 13947/13948/13949, all `pending_connection`;
+  - experiments: sandbox 1823, aa 1822, validation 1821 (created, not started);
+  - flags keyed correctly.
+
+  `main` is refused until the `prereg` tag exists, as designed. The live CLI needed `--project` on `environment key create`; that is fixed in `5b0ee4f`.
+- **Next steps** (`docs/RUNBOOK.md`):
+  1. Sandbox rehearsal: run `11 sandbox`, then `20 --experiment sandbox`, then `30 sandbox`, then reconcile, then `41 --phase sandbox`. Check the Flagsmith Usage page for the quota.
+  2. Data download (~413 MB zip from research.zozo.com). **Needs Yajat's explicit OK.**
+  3. Run `01`, then `02`, then `03`, then `04`.
+  4. Yajat reviews PREREG, then creates and pushes the `prereg` tag.
+  5. Rerun `10` so `main` gets created.
+  6. aa, validation, main, then results, eval-before, Complete, eval-after.
+  7. Results and screenshots, then the video, then submit.
+- **Open minors:** RUNBOOK note about the Edge wait after Complete; a few test gaps (M8).
+- **Stop rules:** stop and report when the 5-hour window reaches 75% or the weekly limit reaches 70%.
