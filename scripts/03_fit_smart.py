@@ -56,7 +56,7 @@ def main(argv=None) -> dict:
         write_json(config.ARTIFACTS_DIR / "bts_replica_meta.json", {
             "bucket_hours": bucket_hours, "window": [config.VAL_START, config.VAL_END],
             "bts_rows": int(table["n"].sum()), "table_rows": len(table),
-            "buckets": int(table["bucket"].nunique()), "parquet": str(out)})
+            "buckets": int(table["bucket"].nunique()), "parquet": out.name})  # bare name: artifacts are public, no local paths
         print(f"BTS table: {len(table):,} rows, {bucket_hours}-hour buckets -> {out}")
     return {"smart": smart, "oos": oos}
 

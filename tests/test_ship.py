@@ -47,7 +47,7 @@ def fake_cli(variants):
 
     def cli(args, key):
         calls.append((args, key))
-        return {"flags": {args[1]: {"variant": variants(args[3]), "value": "x"}}}
+        return {"name": args[1], "enabled": True, "variant": variants(args[3]), "value": "x"}  # CLI v2.0.0 shape
     cli.calls = calls
     return cli
 
@@ -82,7 +82,8 @@ def test_run_proof_after_and_arg_rules(tmp_path):
 
 
 @pytest.mark.parametrize("out", [{"flags": {}}, {"flags": {"rec_strategy": {"name": "rec_strategy", "enabled": True}}},
-                                 {"$schema": "x"}])
+                                 {"$schema": "x"}, {"name": "other_flag", "variant": "smart", "value": "smart"},
+                                 {"name": "rec_strategy", "enabled": True}])
 def test_eval_identity_missing_feature_or_value_is_a_mismatch(tmp_path, out):
     """CLI output without the feature, or with neither variant nor value, is a MISMATCH row, not a crash."""
     p = tmp_path / "ids.csv"
@@ -260,3 +261,8 @@ def test_sandbox_parity_phase(env, monkeypatch):
         s41.main(["--phase", "sandbox"], cli=fake_cli(lambda _: "control"))
     assert "stop and report" in str(e.value.code)
     assert (config.RESULTS_DIR / "eval_proof_sandbox.txt").read_text().rstrip().endswith("RESULT: FAIL")
+
+
+def test_eval_identity_accepts_wrapped_shape():
+    out = {"flags": {"rec_strategy": {"name": "rec_strategy", "variant": "smart", "value": "smart"}}}
+    assert ship.eval_identity(lambda args, key: out, "rec_strategy", "id-1", "KEY") == "smart"
