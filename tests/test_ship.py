@@ -244,3 +244,19 @@ def test_script40_refuses_partial_or_missing_replay(env, checkpoint):
     with pytest.raises(SystemExit) as e:
         _load("40_complete_and_ship").main(api=api, sleep=lambda s: None)
     assert "checkpoint_main.json" in str(e.value.code) and api.completed == []
+
+
+def test_sandbox_parity_phase(env, monkeypatch):
+    """I1: 10 sandbox identifiers, remote eval vs recorded variant; a disagreement stops the rehearsal."""
+    monkeypatch.setattr(config, "load_settings", lambda **k: NS(fs_sandbox_client_key="SBXKEY"))
+    _write_ids(config.DERIVED_DIR / "identifiers_sandbox.csv")
+    truth = {r["identifier"]: r["variant"] for r in csv.DictReader(open(config.DERIVED_DIR / "identifiers_sandbox.csv"))}
+    s41, cli = _load("41_eval_proof"), fake_cli(truth.get)
+    rows = s41.main(["--phase", "sandbox"], cli=cli)
+    assert len(rows) == 10 and {r["variant"] for r in rows} == {"control", "smart"}
+    assert all(c[0][1] == "rec_strategy_sbx" and c[1] == "SBXKEY" for c in cli.calls)
+    assert (config.RESULTS_DIR / "eval_proof_sandbox.txt").read_text().rstrip().endswith("RESULT: PASS")
+    with pytest.raises(SystemExit) as e:                       # Edge buckets differently
+        s41.main(["--phase", "sandbox"], cli=fake_cli(lambda _: "control"))
+    assert "stop and report" in str(e.value.code)
+    assert (config.RESULTS_DIR / "eval_proof_sandbox.txt").read_text().rstrip().endswith("RESULT: FAIL")

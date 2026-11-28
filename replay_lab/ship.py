@@ -89,3 +89,12 @@ def run_proof(phase: str, identities: list[dict], cli, feature: str, env_key: st
     what = f"returned {expected_all}" if phase == "after" else "matched the mirror variant"
     lines += [f"{n_ok}/{len(rows)} {what}", PASS_LINE if ok else FAIL_LINE]
     return rows, ok, "\n".join(lines) + "\n"
+
+
+def sandbox_parity(identifiers_csv, cli, feature: str, env_key: str, n: int = 10) -> tuple[list[dict], bool, str]:
+    """Rehearsal check (verification-3 I1): does remote (Edge) evaluation agree with the SDK local
+    evaluation that produced the sandbox mirror? Evaluates `n` identifiers (n/2 per arm, seeded) and
+    compares each with the variant recorded in the identifiers CSV. A mismatch means the "before"
+    proof for main would fail: stop and report before touching main."""
+    ids = pick_proof_identities(identifiers_csv, n // 2)
+    return run_proof("before", ids, cli, feature, env_key)
