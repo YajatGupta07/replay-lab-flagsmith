@@ -17,7 +17,7 @@
 - **Items** are displayed as `Item #<id>` plus anonymised features. No invented names or images.
 - **Downloads** of dataset files need Yajat's explicit OK at the time they happen.
 - **Every module** has a docstring stating its purpose and any formula it implements. Yajat must be able to explain every line.
-- **Commit messages** end with `Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>`.
+- **Commit messages:** NO Co-Authored-By or Claude attribution lines (Yajat, 2026-11-29).
 
 
 ## Controller rulings that bind implementers
@@ -25,7 +25,7 @@
 - Research notes live in docs/research/ (flagsmith_sdk_api_cli.md, open_bandit_dataset.md, replay_methodology.md); the spec is docs/superpowers/specs/2026-11-28-replay-lab-build-spec.md.
 - Never download dataset files or install system software (brew). Python packages via `uv add`/`uv sync` are fine.
 - Never create Flagsmith accounts, call the live Flagsmith API, or need real keys: all Flagsmith interactions are mocked in tests.
-- git author is already configured; commit messages end with "Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>".
+- git author is already configured.
 
 ## AMENDMENT 1 (binding, overrides plan/spec/design where they conflict)
 Read <repo>/docs/superpowers/specs/2026-11-28-replay-lab-amendment-1.md before implementing or reviewing. Key changes: smart ranker trained on the BTS log full week; main replay = random log full week, all 3 campaigns; prereg guard covers ALL random-log clicks; decision rule = Flagsmith ci_low>0 AND block-bootstrap CI excludes 0; MDE at alpha=0.025 with squared SD-ratio inflation; validation V1 descriptive (absolute CTR), V2/V3 local IPW pooled over 3 campaigns; one A/A definition (block-level permutation); no binomial 5σ abort (offline acceptance check + gross live guard); new remote-config flag `smart_ranker_params` (JSON with sha256, ≤20,000 bytes) read by the replay; timestamps via CAST to TIMESTAMPTZ; Settings repr masks secrets and load_settings(required=...); setup scripts write keys to .env (mode 600) and never print them; checkpoint/mirror advance only after flush; every DuckDB connection pins UTC; eval proof before AND after Complete.

@@ -1,6 +1,6 @@
 # Replay Lab
 
-> **New agent? Start with `docs/handoff/HANDOFF.md`** (full context, decisions, status, next steps). `docs/superpowers/specs/2026-11-28-replay-lab-amendment-1.md` is binding and overrides the design/spec/plan.
+> **New agent? Start with `docs/handoff/START-HERE.md`** (current state + exact next steps), then `docs/handoff/HANDOFF.md` (full context, decisions, status, next steps). `docs/superpowers/specs/2026-11-28-replay-lab-amendment-1.md` is binding and overrides the design/spec/plan.
 
 Python 3.11 project (uv) that replays recorded shoppers from the Open Bandit Dataset
 through a Flagsmith A/B experiment and compares Flagsmith's results with a local cross-check.

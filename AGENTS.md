@@ -1,6 +1,6 @@
 # Agent instructions (any AI agent)
 
-Read `docs/handoff/HANDOFF.md` first. It has the full project context, every decision, the current status and the next steps. Then read `CLAUDE.md` for commands and rules.
+Read `docs/handoff/START-HERE.md` first (current state and exact next steps), then `docs/handoff/HANDOFF.md`. It has the full project context, every decision, the current status and the next steps. Then read `CLAUDE.md` for commands and rules.
 
 Binding precedence: `docs/superpowers/specs/2026-11-28-replay-lab-amendment-1.md` > design (`...-design.md`) > build spec (`...-build-spec.md`) > plan (`docs/superpowers/plans/2026-11-28-replay-lab.md`).
 
