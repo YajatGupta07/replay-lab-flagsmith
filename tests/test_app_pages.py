@@ -41,7 +41,7 @@ def results_only(tmp_path, monkeypatch):
     r.mkdir()
     for n, o in (("decision", DECISION), ("validation", VALIDATION), ("aa_study", AA), ("checkpoint_main_dryrun", CP)):
         (r / f"{n}.json").write_text(json.dumps(o))
-    (r / "mirror_main_dryrun.csv").write_text("identity_sha,campaign,ts_logged,position,item_id,variant,click,sent_at\n")
+    (r / "mirror_main_dryrun.csv").write_text("identity_sha,campaign,row_id,ts_logged,position,item_id,variant,click,sent_at\n")
     return r
 
 

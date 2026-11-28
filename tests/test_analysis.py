@@ -28,7 +28,7 @@ def block_mirror(n_blocks=20, per_arm=100, c_rate=0.1, t_rates=None, key="smart"
     for b in range(n_blocks):
         for variant, rate in (("control", c_rate), (key, t_rates[b])):
             for i in range(per_arm):
-                rows.append({"identity_sha": f"{variant}-{b}-{i}", "campaign": "all",
+                rows.append({"identity_sha": f"{variant}-{b}-{i}", "campaign": "all", "row_id": len(rows),
                              "ts_logged": (start + pd.Timedelta(minutes=10 * b, seconds=i)).isoformat(),
                              "position": 1, "item_id": 0, "variant": variant,
                              "click": int(i < round(rate * per_arm)), "sent_at": ""})

@@ -5,7 +5,8 @@ claim an event that Flagsmith may not have received. Each CSV remembers how many
 checkpoint vouches for; on resume, rows beyond that count (written just before a crash, ahead of
 the checkpoint) are truncated so they are not duplicated when the replay re-sends them.
 
-identity_sha = first 16 hex chars of SHA-256(identifier); no user features are ever written.
+Mirror rows carry the dataset row_id (so a mirror row can be traced to its log row) and the hashed
+identity_sha; identity_sha = first 16 hex chars of SHA-256(identifier); no user features are ever written.
 """
 import csv
 import hashlib
@@ -14,7 +15,7 @@ import os
 from datetime import datetime, timezone
 from pathlib import Path
 
-MIRROR_COLUMNS = ["identity_sha", "campaign", "ts_logged", "position", "item_id", "variant", "click", "sent_at"]
+MIRROR_COLUMNS = ["identity_sha", "campaign", "row_id", "ts_logged", "position", "item_id", "variant", "click", "sent_at"]
 IDENTIFIER_COLUMNS = ["identifier", "identity_sha", "variant"]
 
 

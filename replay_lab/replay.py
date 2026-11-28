@@ -545,7 +545,7 @@ def replay(rows: Iterable[ReplayRow], spec: RunSpec, control: Policy, treatment:
                 stats.accepted_by_variant[variant] = stats.accepted_by_variant.get(variant, 0) + 1
                 stats.clicks_by_variant[variant] = stats.clicks_by_variant.get(variant, 0) + row.click
                 sha = identity_sha(ident)
-                pending_mirror.append((sha, camp, row.ts.isoformat(), row.position, row.item_id, variant,
+                pending_mirror.append((sha, camp, row.row_id, row.ts.isoformat(), row.position, row.item_id, variant,
                                        row.click, utc_now()))
                 pending_ids.append((ident, sha, variant))
                 since_flush += 1

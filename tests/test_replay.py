@@ -68,10 +68,11 @@ def test_exposure_before_conversion_and_only_on_accept(tmp_path):
     assert len(m) == stats.accepted and m["click"].sum() == sum(1 for c in sink.calls if c[0] == "conversion")
     assert stats.accepted_by_variant == m["variant"].value_counts().to_dict()
     assert stats.clicks_by_variant == m.groupby("variant")["click"].sum().to_dict()
-    assert list(m.columns) == ["identity_sha", "campaign", "ts_logged", "position", "item_id", "variant",
+    assert list(m.columns) == ["identity_sha", "campaign", "row_id", "ts_logged", "position", "item_id", "variant",
                                "click", "sent_at"]
     ids = pd.read_csv(tmp_path / "ids_r.csv")
     assert list(ids.columns) == ["identifier", "identity_sha", "variant"]
+    assert (ids["identifier"].str.rsplit("-", n=1).str[1].astype(int) == m["row_id"]).all()   # row_id traces to the log row
     assert (ids["identity_sha"] == m["identity_sha"]).all() and ids["identifier"].str.startswith("t-").all()
     assert Checkpoint(tmp_path / "ckpt_r.json").load()["completed"] is True
     assert sink.closed
@@ -80,7 +81,7 @@ def test_exposure_before_conversion_and_only_on_accept(tmp_path):
 def test_prefilter_equivalent_to_no_prefilter(tmp_path):
     a, _ = run(tmp_path, tag="a", prefilter=True)
     b, _ = run(tmp_path, tag="b", prefilter=False)
-    cols = ["identity_sha", "campaign", "ts_logged", "position", "item_id", "variant", "click"]
+    cols = ["identity_sha", "campaign", "row_id", "ts_logged", "position", "item_id", "variant", "click"]
     pd.testing.assert_frame_equal(mirror_df(tmp_path, "a")[cols], mirror_df(tmp_path, "b")[cols])
     assert a.accepted == b.accepted and a.evaluated < b.evaluated == b.scanned
     assert a.rejected_prefilter + a.evaluated == a.scanned and b.rejected_prefilter == 0
