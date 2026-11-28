@@ -11,6 +11,8 @@ Usage: uv run python scripts/31_analyse.py {main,validation,aa,aa-study}
   validation  V1/V2/V3 and results/validation.json + validation_chart.png (needs the prereg tag)
   aa          Flagsmith's own aa_check numbers (pipeline sanity check: the interval should span 0)
   aa-study    local block-permutation A/A study on the main mirror -> results/aa_study.json
+main and aa-study refuse unless results/checkpoint_main.json records completed: true (the read happens
+once, at exhaustion of the replay, never on a partial mirror).
 The PREREG decision rule is printed verbatim above the numbers. Flagsmith's winner banner is ignored.
 """
 import argparse
@@ -28,6 +30,7 @@ from replay_lab import analysis, config, data, fitting, guards  # noqa: E402
 from replay_lab.artifacts import read_json, write_json  # noqa: E402
 from replay_lab.flagsmith_api import FlagsmithAPI  # noqa: E402
 from replay_lab.policies import BTSReplica  # noqa: E402
+from replay_lab.replay_io import incomplete_replay_message, replay_completed  # noqa: E402
 
 REFRESH_GAP_S = 300        # Flagsmith allows one results refresh per 5 minutes
 RECONCILE_ATTEMPTS = 12    # about an hour of ingestion lag before giving up
@@ -95,7 +98,14 @@ def reconciled_results(mirror: pd.DataFrame, key: str, api=None, sleep=None) -> 
              "(ingestion lag? rerun later; investigate if the gap does not shrink)")
 
 
+def require_completed_replay() -> None:
+    """main and aa-study read the whole mirror: exit unless checkpoint_main.json says completed."""
+    if not replay_completed(config.RESULTS_DIR):
+        sys.exit(incomplete_replay_message())
+
+
 def do_main(api=None, sleep=None, force=False) -> dict:
+    require_completed_replay()
     existing = config.RESULTS_DIR / "decision.json"
     if existing.exists() and read_json(existing).get("reconciled") is True:
         if not force:
@@ -155,6 +165,7 @@ def do_aa() -> dict:
 
 
 def do_aa_study() -> dict:
+    require_completed_replay()
     out = analysis.aa_study(load_mirror("main"), analysis.PERMUTATIONS, config.BOOTSTRAP_SEED,
                             config.BLOCK_MINUTES, config.RESULTS_DIR / "aa_study.json")
     print(f"A/A study ({out['runs']} block permutations, {out['n_blocks']} blocks): false-positive rate of "

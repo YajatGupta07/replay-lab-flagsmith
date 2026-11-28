@@ -4,7 +4,8 @@ Usage: uv run python scripts/40_complete_and_ship.py
 Main is completed with the pre-registered decision (results/decision.json): variant `smart` if it
 shipped, else control. Validation and A/A complete with control (measurement only). Refuses unless
 results/eval_proof_before.txt exists and passed AND decision.json records `reconciled: true` (ruling
-R18: never Complete on counts that did not reconcile with the mirror). Then polls each run's results
+R18: never Complete on counts that did not reconcile with the mirror) AND results/checkpoint_main.json
+records completed: true (never Complete on a partial replay). Then polls each run's results
 (GET only: Flagsmith answers 400 to a refresh once results are final) until is_final and saves
 results/flagsmith_results_{run}_final.json. Re-running is safe: completed runs are not completed
 again and a run whose _final.json exists is skipped. Run `41_eval_proof.py --phase after` next.
@@ -17,6 +18,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 from replay_lab import analysis, config, ship  # noqa: E402
 from replay_lab.artifacts import read_json, write_json  # noqa: E402
 from replay_lab.flagsmith_api import FlagsmithAPI  # noqa: E402
+from replay_lab.replay_io import incomplete_replay_message, replay_completed  # noqa: E402
 from replay_lab.ship import ship_payload  # noqa: E402,F401  (re-exported)
 
 FINAL_POLL_S = 60
@@ -29,6 +31,8 @@ def main(argv=None, api=None, sleep=None):
     proof = config.RESULTS_DIR / "eval_proof_before.txt"
     if not proof.exists() or not proof.read_text().rstrip().endswith(ship.PASS_LINE):
         sys.exit("refusing to complete: run scripts/41_eval_proof.py --phase before first and make it pass")
+    if not replay_completed(config.RESULTS_DIR):
+        sys.exit(incomplete_replay_message())
     decision_path = config.RESULTS_DIR / "decision.json"
     if not decision_path.exists():
         sys.exit("refusing to complete: results/decision.json not found (run scripts/31_analyse.py main first)")

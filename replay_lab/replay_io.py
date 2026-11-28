@@ -94,3 +94,14 @@ class Checkpoint:
         tmp = self.path.with_name(self.path.name + ".tmp")
         tmp.write_text(json.dumps(body, indent=2, sort_keys=True) + "\n")
         os.replace(tmp, self.path)
+
+
+def replay_completed(results_dir: Path, run: str = "main") -> bool:
+    """True iff results_dir/checkpoint_{run}.json exists and records completed: true (replay finished)."""
+    state = Checkpoint(Path(results_dir) / f"checkpoint_{run}.json").load()
+    return bool(state and state.get("completed") is True)
+
+
+def incomplete_replay_message(run: str = "main") -> str:
+    return (f"refusing: results/checkpoint_{run}.json is missing or not completed. The pre-registered read "
+            f"happens once, at exhaustion of the replay; finish scripts/20_replay.py --experiment {run} first")

@@ -141,6 +141,7 @@ def env(tmp_path, monkeypatch):
                             "validation": {"experiments": {"validation": {"id": 2}, "aa": {"id": 3}}}}}
     (config.ARTIFACTS_DIR / "flagsmith_ids.json").write_text(json.dumps(ids))
     (config.RESULTS_DIR / "decision.json").write_text(json.dumps({"ship": True, "reconciled": True}))
+    (config.RESULTS_DIR / "checkpoint_main.json").write_text(json.dumps({"completed": True}))
     monkeypatch.setattr(config, "load_settings", lambda **k: NS(
         flagsmith_api_key="API", fs_experiment_client_key="EXPKEY", fs_validation_client_key="VALKEY"))
     return tmp_path
@@ -229,3 +230,17 @@ def test_script40_refuses_unreconciled_decision(env, decision):
     with pytest.raises(SystemExit) as e:
         _load("40_complete_and_ship").main(api=api, sleep=lambda s: None)
     assert "reconcil" in str(e.value.code) and api.completed == []
+
+
+@pytest.mark.parametrize("checkpoint", [None, {"completed": False}, {}])
+def test_script40_refuses_partial_or_missing_replay(env, checkpoint):
+    """I3: never Complete before the main replay has finished (checkpoint_main.json completed: true)."""
+    (config.RESULTS_DIR / "eval_proof_before.txt").write_text("x\nRESULT: PASS\n")
+    ckpt = config.RESULTS_DIR / "checkpoint_main.json"
+    ckpt.unlink()
+    if checkpoint is not None:
+        ckpt.write_text(json.dumps(checkpoint))
+    api = FakeAPI()
+    with pytest.raises(SystemExit) as e:
+        _load("40_complete_and_ship").main(api=api, sleep=lambda s: None)
+    assert "checkpoint_main.json" in str(e.value.code) and api.completed == []

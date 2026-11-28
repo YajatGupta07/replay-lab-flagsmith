@@ -86,6 +86,7 @@ def test_script_31_main_and_aa_study_on_synthetic_mirror(tmp_path, monkeypatch, 
     monkeypatch.setattr(config, "ARTIFACTS_DIR", tmp_path / "artifacts")
     monkeypatch.setattr(config, "ROOT", tmp_path)            # no PREREG.md: rule text falls back
     block_mirror(t_rates=[0.2] * 20).to_csv(tmp_path / "mirror_main.csv", index=False)
+    (tmp_path / "checkpoint_main.json").write_text(json.dumps({"completed": True}))
     (tmp_path / "flagsmith_results_main_x.json").write_text(
         json.dumps(results_for(ArmStats(2000, 200, 200), ArmStats(2000, 400, 400))))
     mod = _load("31_analyse")
@@ -136,6 +137,7 @@ def s31_env(tmp_path, monkeypatch):
         {"environments": {"experiment": {"experiments": {"main": {"id": 1}}}}}))
     monkeypatch.setattr(config, "load_settings", lambda **k: NS(flagsmith_api_key="API", fs_experiment_client_key="EXPKEY"))
     block_mirror(t_rates=[0.2] * 20).to_csv(config.RESULTS_DIR / "mirror_main.csv", index=False)
+    (config.RESULTS_DIR / "checkpoint_main.json").write_text(json.dumps({"completed": True}))
     return config.RESULTS_DIR
 
 
@@ -228,3 +230,61 @@ def test_script_31_main_refuses_to_overwrite_reconciled_decision(s31_env, capsys
     assert json.loads((s31_env / "decision.json").read_text())["ship"] is False
     d = mod.main(["main", "--force"], api=_RefreshAPI([]), sleep=lambda s: None)
     assert d["ship"] is True and "deviation" in capsys.readouterr().out.lower()
+
+
+@pytest.mark.parametrize("what", ["main", "aa-study"])
+@pytest.mark.parametrize("checkpoint", [None, {"completed": False}])
+def test_script_31_refuses_partial_replay(s31_env, what, checkpoint):
+    """I3: main and aa-study read the mirror only after the replay completed."""
+    from tests.test_analysis import ArmStats, results_for
+    (s31_env / "flagsmith_results_main_x.json").write_text(
+        json.dumps(results_for(ArmStats(2000, 200, 200), ArmStats(2000, 400, 400))))
+    ckpt = s31_env / "checkpoint_main.json"
+    ckpt.unlink()
+    if checkpoint:
+        ckpt.write_text(json.dumps(checkpoint))
+    with pytest.raises(SystemExit) as e:
+        _load("31_analyse").main([what], api=_RefreshAPI([]), sleep=lambda s: None)
+    assert "checkpoint_main.json" in str(e.value.code)
+    assert not (s31_env / "decision.json").exists() and not (s31_env / "aa_study.json").exists()
+
+
+def test_script_11_main_refuses_to_start_when_sdk_lacks_params(tmp_path, monkeypatch):
+    """I2: main is not started unless the SDK reads correct smart_ranker_params; other runs skip the check."""
+    from types import SimpleNamespace as NS
+
+    from replay_lab import flagsmith_setup as fsu
+    from replay_lab.artifacts import ranker_params_sha256
+    from tests.test_replay import ART, FakeFS, _env_flag, _prereg
+    from replay_lab.flagsmith_setup import ranker_params_flag_value
+    monkeypatch.setattr(config, "ARTIFACTS_DIR", tmp_path / "artifacts")
+    monkeypatch.setattr(config, "ROOT", tmp_path)
+    config.ARTIFACTS_DIR.mkdir()
+    (config.ARTIFACTS_DIR / "smart_ranker.json").write_text(json.dumps(ART))
+    (config.ARTIFACTS_DIR / "flagsmith_ids.json").write_text(json.dumps({"environments": {}}))
+    _prereg(tmp_path, ranker_params_sha256(ART))
+    monkeypatch.setattr(config, "load_settings", lambda **k: NS(
+        flagsmith_api_key="API", fs_experiment_client_key="C", fs_experiment_server_key="S",
+        fs_validation_client_key="C", fs_validation_server_key="S"))
+    started = []
+    monkeypatch.setattr(fsu, "start_run", lambda run, *a: started.append(run) or {"started_at": "t", "probe": {}})
+
+    class Closable(FakeFS):
+        updates = 0
+
+        def update_environment(self):
+            self.updates += 1
+
+        def close(self):
+            pass
+
+    mod = _load("11_start_experiment")
+    bad = Closable(env_flag=_env_flag(None))                  # value never reached the SDK document
+    with pytest.raises(SystemExit) as e:
+        mod.main(["main"], api=object(), fs=bad)
+    assert "smart_ranker_params" in str(e.value.code) and started == [] and bad.updates == 1
+    ok = Closable(env_flag=_env_flag(ranker_params_flag_value(ART)))
+    mod.main(["main"], api=object(), fs=ok)
+    assert started == ["main"]
+    mod.main(["validation"], api=object(), fs=Closable(env_flag=_env_flag(None)))   # no params check
+    assert started == ["main", "validation"]
