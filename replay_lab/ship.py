@@ -57,12 +57,14 @@ MISSING = "<missing>"
 def eval_identity(cli, feature: str, identifier: str, env_key: str) -> str:
     """Variant key the CLI returns for `identifier` (falls back to `value` for a keyless control).
 
-    CLI v2 shape: {"flags": {feature: {"name", "enabled", "value", "variant"?, "reason"?}}}. If the
-    feature is absent, or it has neither variant nor value, returns MISSING, which never equals an
-    expected value, so the identity shows up as a MISMATCH row instead of crashing the proof.
+    CLI v2.0.0 with a feature argument prints the bare flag object
+    {"name": feature, "enabled", "value", "variant"?, "reason"?} (seen live in the sandbox rehearsal);
+    the wrapped {"flags": {feature: {...}}} shape is also accepted. If the feature is absent (or the
+    bare object names another feature), or it has neither variant nor value, returns MISSING, which
+    never equals an expected value, so the identity shows up as a MISMATCH row instead of crashing.
     """
-    out = cli(["eval", feature, "--identity", identifier], env_key)
-    flag = ((out or {}).get("flags") or {}).get(feature) or {}
+    out = cli(["eval", feature, "--identity", identifier], env_key) or {}
+    flag = out if out.get("name") == feature else (out.get("flags") or {}).get(feature) or {}
     got = flag.get("variant") or flag.get("value")
     return MISSING if got is None else str(got)
 

@@ -11,7 +11,7 @@ Flagsmith inference (delta method on the ratio of means), per arm
 and for control c and treatment t
     Var  = s2_t / (n_t * m_c^2)  +  m_t^2 * s2_c / (n_c * m_c^4)
     lift = (m_t - m_c) / m_c
-    CI   = lift +/- 1.96 * sqrt(Var)
+    CI   = lift +/- z * sqrt(Var),  z = Phi^-1(0.975) = 1.959964  (not the rounded 1.96)
     chance_to_win = Phi(lift / sqrt(Var))               (Phi = standard normal CDF)
 
 SRM: chi-squared goodness of fit of (n_c, n_t) against the expected split, df=1.
@@ -42,7 +42,7 @@ import numpy as np
 import pandas as pd
 from scipy.stats import chi2, norm
 
-Z_95 = 1.96  # Flagsmith's fixed two-sided 95% multiplier
+Z_95 = float(norm.ppf(0.975))  # Flagsmith's exact multiplier; 1.96 misses its live CI by ~1e-5
 
 
 @dataclass(frozen=True)

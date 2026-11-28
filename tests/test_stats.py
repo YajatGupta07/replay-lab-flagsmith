@@ -5,7 +5,7 @@ import pytest
 from scipy.stats import norm
 
 from replay_lab.stats import (
-    ArmStats, beta_binomial_prob, block_bootstrap_lift, block_bootstrap_mean,
+    Z_95, ArmStats, beta_binomial_prob, block_bootstrap_lift, block_bootstrap_mean,
     block_ids, flagsmith_inference, ipw_value, mde, power_at,
     required_n_per_arm, srm_pvalue,
 )
@@ -19,7 +19,7 @@ def test_flagsmith_inference_matches_hand_calc():
     c, t = ArmStats(512, 61, 61), ArmStats(498, 80, 80)
     out = flagsmith_inference(c, t)
     assert out["lift"] == pytest.approx((80 / 498 - 61 / 512) / (61 / 512), rel=1e-9)
-    se = (out["ci_high"] - out["lift"]) / 1.96
+    se = (out["ci_high"] - out["lift"]) / Z_95
     assert out["chance_to_win"] == pytest.approx(norm.cdf(out["lift"] / se), rel=1e-9)
 
 
@@ -31,8 +31,8 @@ def test_flagsmith_inference_variance_by_hand():
     s2t = (80 - 80**2 / 498) / 497
     var = s2t / (498 * mc**2) + mt**2 * s2c / (512 * mc**4)
     out = flagsmith_inference(c, t)
-    assert out["ci_high"] - out["lift"] == pytest.approx(1.96 * var**0.5, rel=1e-9)
-    assert out["lift"] - out["ci_low"] == pytest.approx(1.96 * var**0.5, rel=1e-9)
+    assert out["ci_high"] - out["lift"] == pytest.approx(Z_95 * var**0.5, rel=1e-9)
+    assert out["lift"] - out["ci_low"] == pytest.approx(Z_95 * var**0.5, rel=1e-9)
 
 
 def test_flagsmith_inference_nonbinary_values():
@@ -42,7 +42,7 @@ def test_flagsmith_inference_nonbinary_values():
     assert out["lift"] == pytest.approx(1.0)
     # s_c^2 = (14-12)/2 = 1 ; s_t^2 = (56-48)/2 = 4 ; mc=2, mt=4
     var = 4 / (3 * 4) + 16 * 1 / (3 * 16)
-    assert out["ci_high"] - out["lift"] == pytest.approx(1.96 * var**0.5)
+    assert out["ci_high"] - out["lift"] == pytest.approx(Z_95 * var**0.5)
 
 
 @pytest.mark.parametrize("c,t", [
@@ -202,3 +202,12 @@ def test_power_report_nonpositive_lift_gives_low_power():
     from replay_lab.stats import power_report
     assert power_report(14_000, 0.0043, 0.0, (-0.1, 0.1))["prob_decisive"] == pytest.approx(0.025)
     assert power_report(14_000, 0.0043, -0.3, (-0.5, -0.1))["prob_decisive"] < 0.025
+
+
+def test_flagsmith_inference_matches_live_sandbox_results():
+    """Regression: live Flagsmith sandbox results (2026-11-28, experiment 1823), copied verbatim."""
+    out = flagsmith_inference(ArmStats(274, 52.0, 52.0), ArmStats(251, 78.0, 78.0))
+    live = {"lift": 0.6374501992031874, "ci_low": 0.13500595903086443,
+            "ci_high": 1.1398944393755102, "chance_to_win": 0.9935515412901674}
+    for k, v in live.items():
+        assert out[k] == pytest.approx(v, abs=1e-9), k

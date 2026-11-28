@@ -78,7 +78,8 @@ def download_zip(url: str, dest: Path, min_free_gb: float = 20.0) -> Path:
     with open(dest, "rb") as f:
         for block in iter(lambda: f.read(CHUNK), b""):
             sha.update(block)
-    update_manifest("zip", {"url": url, "path": str(dest), "bytes": total, "sha256": sha.hexdigest()})
+    update_manifest("zip", {"url": url, "file": dest.name,  # bare name: no local path in public artifacts
+                    "bytes": total, "sha256": sha.hexdigest()})
     return dest
 
 
