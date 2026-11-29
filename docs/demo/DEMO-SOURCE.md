@@ -122,7 +122,7 @@ This is the "**Use of Flagsmith**" criterion. The organisers say: *"Delete Flags
 
 **Claim:** if replay works, replaying a copy of BTS through Flagsmith should **predict** that number.
 
-**On screen:** the **Validation chart** (`results/validation_chart.png`, app page 4) with four bars and their intervals:
+**On screen:** the **hero chart** `results/validation_hero.png` (1500×940, made by `tools/hero_chart.py`; the app's page 4 has the analysis chart). Dots with 95% intervals:
 1. Random, live: `0.418%` pooled (`0.347%` ALL)
 2. BTS, live (truth): `0.571%` pooled (`0.495%` ALL)
 3. BTS predicted by the Flagsmith replay (ALL only): `0.425%`, Wilson interval 0.309% to 0.586%, which contains the ALL truth

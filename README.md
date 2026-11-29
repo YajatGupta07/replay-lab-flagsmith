@@ -87,7 +87,9 @@ All values come from `results/decision.json`, `results/validation.json` and `res
 
 **What the interval rules out:** the lower end, +28.9%, means a lift smaller than about +29% is unlikely given this data. The point estimate (+70.8%) is uncertain; the plausible range is roughly +29% to +113%.
 
-![Validation chart](results/validation_chart.png)
+![Replay predicted the live algorithm within 6.5%](results/validation_hero.png)
+
+(Chart: `uv run python tools/hero_chart.py`, from `results/validation.json`. The analysis's own chart is `results/validation_chart.png`.)
 
 ## Reproduce
 
