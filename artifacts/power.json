@@ -1,0 +1,27 @@
+{
+  "alpha": 0.025,
+  "bootstrap_b": 2000,
+  "bootstrap_seed": 20261128,
+  "expected_n_per_arm": 24648.221499360614,
+  "mde_inflated": null,
+  "mde_raw": 0.5266925396055773,
+  "oos_lift_ci": [
+    0.35236911806712445,
+    0.7100649677929731
+  ],
+  "oos_lift_estimate": 0.520062013561452,
+  "p_c": 0.004428042028773836,
+  "p_c_source": "published OBD random-policy CTRs, weighted by replay accepted rows",
+  "power_target": 0.8,
+  "prob_decisive": 0.7927566953532352,
+  "prob_decisive_reference": {
+    "0.31": 0.4608766869245276,
+    "0.43": 0.6736155884676744
+  },
+  "reference_lifts": [
+    0.31,
+    0.43
+  ],
+  "variance_inflation": null,
+  "variance_inflation_status": "pending: squared SD ratio from the A/A study"
+}

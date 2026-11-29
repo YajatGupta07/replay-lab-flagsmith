@@ -18,7 +18,7 @@
 ## 2. Data and windows (all UTC, half-open `[start, end)`)
 - `smart` training data: the **BTS log only**, all three campaigns, `[{{train_start}}, {{train_end}})`.
 - Main replay: the **random log, full week, all three campaigns**, `[{{replay_start}}, {{replay_end}})`.
-- Validation (campaign `all` only): `[{{val_start}}, {{val_end}})`.
+- Validation: `[{{val_start}}, {{val_end}})`. The Flagsmith `bts_replica` replay (V1) uses campaign `all` only; the local IPW check (V2, V3) pools all three campaigns (section 8).
 - Source: Open Bandit Dataset. No random-log click has been read beyond the samples disclosed above.
 
 {{campaign_table}}
@@ -108,6 +108,17 @@ distribution, `bucket_hours` = {{bucket_hours}}). It is visible and descriptive,
   table between the two arms (accepted rows per campaign, position, hour of day and item), and
   (b) a peeking illustration on the A/A permutations, showing how often `ci_low > 0` would have
   appeared at any interim look. Neither can change the section 6 decision rule.
+- Two more EXPLORATORY, non-decisional analyses, run only after the main decision is written:
+  (c) a full-data IPW estimate of the `smart` vs `random` lift over every random-log row (control:
+  the plain pooled random-log CTR; `smart`: `K * click * 1[smart's item at the logged position equals
+  the logged item]`, per campaign, pooled by replay share), with a 10-minute block-bootstrap 95% CI,
+  reported next to the Flagsmith interval width. If it disagrees with Flagsmith, the section 6
+  decision stands.
+  (d) recommendation concentration, descriptive only (no pass/fail threshold): per arm, distinct
+  items shown, top-5 share and Gini. Measured before the tag on `smart`'s slates over all random-log
+  rows, reading no clicks: top-5 share about 0.99 and top-1 share 0.333 in every campaign (`smart` is
+  close to a fixed top-3 list; affinity changes it rarely). A threshold would be failed by design,
+  so none is set.
 
 ## 10. Deviations policy
 Any deviation from this plan is logged in section 11 with the reason, before results are read.
