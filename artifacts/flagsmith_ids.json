@@ -1,7 +1,14 @@
 {
   "environments": {
     "experiment": {
-      "experiments": {},
+      "experiments": {
+        "main": {
+          "feature_id": 308503,
+          "id": 2476,
+          "option_id": 38844,
+          "variant_key": "smart"
+        }
+      },
       "metric_id": 1867,
       "warehouse_created_at": "2026-11-28T22:34:03.509823Z",
       "warehouse_id": 13947
