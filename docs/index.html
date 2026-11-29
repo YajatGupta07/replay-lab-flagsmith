@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Replay Lab · Flagsmith A/B test on real recorded shoppers</title>
+<style>
+:root{--bg:#0a0b14;--card:#15142a;--line:#3b3566;--ink:#f3f2f7;--mut:#b9b5cc;--acc:#9b7bff;--ok:#46e09a}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(1200px 600px at 80% -10%,#2a1f5c,var(--bg) 60%);color:var(--ink);font:18px/1.6 -apple-system,'Segoe UI',Helvetica,Arial,sans-serif}
+main{max-width:1080px;margin:0 auto;padding:48px 20px 80px}
+h1{font-size:clamp(40px,7vw,72px);margin:.2em 0 0;letter-spacing:-2px}h2{font-size:30px;margin:56px 0 12px}
+.sub{color:var(--mut);font-size:21px}.k{color:var(--acc);font-weight:700}.g{color:var(--ok);font-weight:700}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:6px 16px;color:var(--mut);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:20px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px 22px}.card .l{color:var(--mut);font-size:15px}.card .v{font-size:34px;font-weight:800}
+img{max-width:100%;border-radius:14px;border:1px solid var(--line);display:block;margin:16px 0}
+ol li{margin:8px 0}a{color:var(--acc)}.btns a{display:inline-block;margin:8px 10px 0 0;padding:10px 18px;border-radius:12px;background:var(--acc);color:#fff;text-decoration:none;font-weight:700}
+.btns a.alt{background:transparent;border:1px solid var(--line);color:var(--ink)}
+</style></head><body><main>
+<span class="badge">WeMakeDevs × Flagsmith Toggle Wars · Track 01 · Recorded shoppers (Open Bandit Dataset, Nov 2019), not live users</span>
+<h1>Replay Lab</h1>
+<p class="sub">A real <span class="k">Flagsmith Experimentation</span> A/B test whose users are <b>real recorded shoppers</b>: 2.69M impressions replayed with the Li et al. (2011) method.</p>
+<div class="btns"><a href="https://github.com/YajatGupta07/replay-lab-flagsmith">GitHub repo</a><a class="alt" href="https://github.com/YajatGupta07/replay-lab-flagsmith/blob/main/PREREG.md">Pre-registration</a><a class="alt" href="https://github.com/YajatGupta07/replay-lab-flagsmith/tree/main/results">Raw results</a></div>
+
+<h2>Result: <span class="g">ship smart</span></h2>
+<div class="grid">
+<div class="card"><div class="l">Lift (Flagsmith)</div><div class="v g">+70.8%</div></div>
+<div class="card"><div class="l">95% interval</div><div class="v">+28.9% … +112.6%</div></div>
+<div class="card"><div class="l">Clicks · random vs smart</div><div class="v">101 vs 172</div></div>
+<div class="card"><div class="l">Identities per arm</div><div class="v">24,791 / 24,719</div></div>
+</div>
+<p>Both pre-registered rules passed: Flagsmith's <code>ci_low &gt; 0</code>, and our 10-minute block bootstrap (+32.1% … +123.7%) excludes 0. Flagsmith's counts matched our local log exactly. A/A false-positive rate 2.7%, sample-ratio p = 0.84.</p>
+<img src="demo/assets/fs-main-results.png" alt="Flagsmith results page: +70.8% lift for smart">
+
+<h2>Does replay predict reality?</h2>
+<p>The shop also ran a learning algorithm live that week. Its true CTR was <b>0.571%</b>; our replay predicted <b>0.608%</b>, which is <span class="g">6.5% off</span>, inside the pre-registered ±10% target.</p>
+<img src="demo/assets/validation_hero.png" alt="Validation chart: replay predicted the live algorithm within 6.5%">
+
+<h2>How it works</h2>
+<ol>
+<li><b>Pre-register:</b> the hypothesis, metric and decision rule are frozen in git tag <code>prereg</code> before any click is read (the code enforces it).</li>
+<li><b>Replay:</b> for each recorded row, Flagsmith assigns a variant of the multivariate flag <code>rec_strategy</code> (random vs smart). If that variant would have shown the item the shopper really saw, we send <code>track_exposure_event</code>, plus <code>track_event("rec_click")</code> if they really clicked.</li>
+<li><b>Analyse:</b> Flagsmith computes the lift and interval; we reconcile its counts with a local mirror, cross-check with a block bootstrap, an A/A test and an SRM test, then apply the rule once.</li>
+<li><b>Ship:</b> Complete via the Flagsmith API with the winner; <code>flagsmith eval</code> confirms every identity gets <code>smart</code>.</li>
+</ol>
+<img src="demo/assets/fs-main-hypothesis.png" alt="Flagsmith experiment with the pre-registered hypothesis">
+<p class="sub" style="font-size:15px">Data: Open Bandit Dataset (Saito et al.), CC BY 4.0. One shop, one week, an identity is an impression, not a person; see LIMITATIONS.md in the repo.</p>
+</main></body></html>
