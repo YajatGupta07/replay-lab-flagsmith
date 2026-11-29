@@ -1,0 +1,58 @@
+{
+  "V1": {
+    "label": "descriptive",
+    "passed": true
+  },
+  "V2": {
+    "passed": true,
+    "rel_diff": 0.06485400354284165
+  },
+  "V3": {
+    "passed": true
+  },
+  "campaigns_pooled": [
+    "all",
+    "men",
+    "women"
+  ],
+  "ctr_bts_live": {
+    "ci_high": 0.005031954159062069,
+    "ci_low": 0.004876372325785661,
+    "est": 0.004953225649823585
+  },
+  "ctr_bts_pooled": {
+    "ci_high": 0.005786520349795305,
+    "ci_low": 0.005640526001848961,
+    "est": 0.005712379254181662
+  },
+  "ctr_random_live": {
+    "ci_high": 0.0036183751896296467,
+    "ci_low": 0.003331625976699188,
+    "est": 0.0034693344451502445
+  },
+  "ctr_random_pooled": {
+    "ci_high": 0.004300986768769279,
+    "ci_low": 0.004064641815947294,
+    "est": 0.0041800078087241505
+  },
+  "flagsmith_bts_ctr": {
+    "ci_high": 0.005857541310664226,
+    "ci_low": 0.0030878594058461263,
+    "est": 0.0042538514601057715,
+    "n": 8698
+  },
+  "flagsmith_lift": {
+    "chance_to_win": 0.9553100263085528,
+    "ci_high": 1.9159516844191973,
+    "ci_low": -0.1368300472612296,
+    "lift": 0.8895608185789838
+  },
+  "ipw_bts": {
+    "ci_high": 0.006451165434931674,
+    "ci_low": 0.005720442849587677,
+    "est": 0.006082849918570415
+  },
+  "lift_live": 0.42771639002623707,
+  "pooling_note": "IPW is weighted by the random-log campaign mix (denominator = random-log rows); the BTS live pooled CTR is weighted by the BTS-log campaign mix",
+  "ratio_live": 1.427716390026237
+}

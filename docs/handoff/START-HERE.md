@@ -29,7 +29,12 @@
     - no `PREREG.md`, no `prereg` tag yet;
     - aa / validation / main not started; no results;
     - no video; not submitted.
-- **Next action:** Yajat checks Usage/quota and merges PR #1, then §6 step 3 (`04_power_and_prereg.py`). §6 step 2 is done.
+- **Update 5 (2026-11-29, live run done):** `prereg` tag on `986abf0`; main 2476, validation and aa replayed once each, reconciled exactly, analysed, completed and shipped.
+  - Decision: **ship `smart`**. Flagsmith lift +70.8% [+28.9%, +112.6%]; block bootstrap [+32.1%, +123.7%]; SRM p 0.84; formula matches Flagsmith.
+  - Validation V1/V2/V3 pass (IPW 0.608% vs live 0.571%, 6.5% off). Flagsmith A/A spans 0; A/A study false-positive rate 2.7%.
+  - Eval proof before 50/50 PASS; after Complete every identity gets `smart` (PASS).
+  - README and DEMO-SOURCE numbers filled.
+- **Next action (Yajat):** Flagsmith screenshots, demo video and its README link (lines 8 and 139), confirm WeMakeDevs registration, submit before 20:00 IST.
 
 ---
 

@@ -4,7 +4,7 @@
 
 **Judging weight:** the video is about **25% of the score** ("Demo video: does it clearly show the problem, what you built and how Flagsmith fits in?"). It also shapes how judges perceive the other three criteria: Use of Flagsmith, Impact and Creativity.
 
-> **Status note (2026-11-28):** all code is built (Tasks 1–12, 307 tests). The live run on real data and Flagsmith hasn't happened yet, so every result number below is a **placeholder `⟨…⟩`**, to be filled after the run. Never put a number in the video that the run didn't produce.
+> **Status note (2026-11-29):** the live run is done (307 tests). Every number below comes from `results/decision.json` and `results/validation.json`. Never put a number in the video that the run didn't produce.
 
 ---
 
@@ -14,7 +14,7 @@
 **Track:** Toggle Wars, Track 01 "Test Something Real" (WeMakeDevs × Flagsmith)
 
 **One-liner:**
-> *"Most teams fake their users. I ran a real Flagsmith experiment on real shoppers' recorded clicks, and checked whether the method predicts what actually happened when an algorithm went live. ⟨Say \"it predicted\" only if the validation passed; otherwise say what it showed.⟩"*
+> *"Most teams fake their users. I ran a real Flagsmith experiment on real shoppers' recorded clicks, and checked whether the method predicts what actually happened when an algorithm went live. It predicted it within 6.5%."*
 
 **Thirty-second version:**
 - A/B tests need users. Hackathon teams don't have any, so almost everyone scripts fake visitors. But **the script decides the result**: if you code "version B converts at 40%", Flagsmith will happily tell you B wins.
@@ -73,7 +73,7 @@ Because the logged items were uniformly random, **every version keeps on average
 | **Traffic** | The full week of the random log, all 3 shop sections, about **24.6k replayed shoppers per arm** |
 | **Smart ranker** | Trained on the **BTS log only** (a separate, concurrent traffic split: like a live system with a holdout). Item score = empirical-Bayes-shrunk CTR with position adjustment, plus an affinity boost (items the user clicked before) |
 | **Decision rule** (pre-registered) | Ship `smart` **only if both**: Flagsmith's 95% interval for lift is above 0, **and** our time-block bootstrap interval also excludes 0 |
-| **Detectable effect** | `⟨MDE from power.json⟩`, computed before any test data was read |
+| **Detectable effect** | `+52.7%`, computed before any test data was read |
 
 ---
 
@@ -106,7 +106,7 @@ This is the "**Use of Flagsmith**" criterion. The organisers say: *"Delete Flags
 | **Tag-before-start check** | The main replay refuses unless the tag's commit time is earlier than Flagsmith's experiment start; `decision.json` stores both times, the remote tag sha and a code-change flag | Shows the tag's commit time precedes the experiment start | `replay_lab/replay.py`, `analysis.prereg_evidence` |
 | **Hash-locked ranker** | The ranker parameters' SHA-256 lives in PREREG, the Flagsmith flag and the artifact, and all three must match | Nobody can swap the model mid-test | `artifacts.py`, `replay.py` |
 | **PREREG text in Flagsmith** | The experiment's hypothesis field holds PREREG §1 plus the commit SHA | The pre-registration is visible inside Flagsmith | `flagsmith_setup.py` |
-| **Validation against reality** | The replayed BTS copy must land within ±10% of BTS's *real live* result, and must be distinguishable from random | Tests whether the method predicts reality (⟨passed / failed⟩ after the run) | `analysis.validation_report` |
+| **Validation against reality** | The replayed BTS copy must land within ±10% of BTS's *real live* result, and must be distinguishable from random | Tests whether the method predicts reality (**passed**: 6.5% off) | `analysis.validation_report` |
 | **A/A study** | 1,000 block-level permutations show the decision rule's real false-positive rate | Shows the stats were tested for false alarms | `analysis.aa_study` |
 | **Sample-ratio check** | Sign-flip test on per-block imbalance catches a broken 50/50 split | Catches pipeline bugs | `analysis` |
 | **Time-block bootstrap** | Accounts for cached slates (rows correlated within 10 minutes) | Honest error bars | `stats.py` |
@@ -118,21 +118,20 @@ This is the "**Use of Flagsmith**" criterion. The organisers say: *"Delete Flags
 
 ## 7. The hero moment (the 20 seconds that win the video)
 
-**Setup:** BTS really ran live that week. Its true CTR is known: `⟨BTS live CTR⟩`.
+**Setup:** BTS really ran live that week. Its true CTR is known: `0.571%` pooled over the three campaigns (`0.495%` on ALL).
 
 **Claim:** if replay works, replaying a copy of BTS through Flagsmith should **predict** that number.
 
 **On screen:** the **Validation chart** (`results/validation_chart.png`, app page 4) with four bars and their intervals:
-1. Random, live: `⟨random CTR⟩`
-2. BTS, live (truth): `⟨BTS live CTR⟩`
-3. BTS predicted by the Flagsmith replay: `⟨Flagsmith replay CTR⟩` (Wilson interval)
-4. BTS predicted by full-data IPW: `⟨IPW CTR⟩`, with a ±10% band around the truth
+1. Random, live: `0.418%` pooled (`0.347%` ALL)
+2. BTS, live (truth): `0.571%` pooled (`0.495%` ALL)
+3. BTS predicted by the Flagsmith replay (ALL only): `0.425%`, Wilson interval 0.309% to 0.586%, which contains the ALL truth
+4. BTS predicted by full-data IPW (pooled): `0.608%`, with a ±10% band around the pooled truth
 
 **Narration:**
-> "My pipeline predicted ⟨IPW⟩. The real algorithm, running live on real users, got ⟨live⟩. That's ⟨x⟩% off, within the ±10% the original researchers achieved, and clearly different from random. ⟨If V1–V3 passed: so the method's prediction for my ranker is credible. If not: say what failed and what that limits.⟩"
+> "My pipeline predicted 0.608%. The real algorithm, running live on real users, got 0.571%. That's 6.5% off, within the ±10% the original researchers achieved, and clearly different from random. So the method's prediction for my ranker is credible."
 
-**If V2 misses:**
-> "My prediction was ⟨y⟩% off. Here's why: the live algorithm kept learning during the week. That limitation is documented."
+**If V2 had missed** (it did not): the script was to say how far off it was and that the live algorithm kept learning during the week.
 
 Honesty is part of the Track 01 checklist ("results you can explain").
 
@@ -189,8 +188,8 @@ Honesty is part of the Track 01 checklist ("results you can explain").
 | 3 | 0:30–0:55 | Animated diagram: random log, then Flagsmith assigns, then a recommender picks, then match or skip | *"ZOZOTOWN, Japan's biggest fashion app, showed random recommendations for a week and recorded 2.7 million real reactions. Flagsmith assigns each recorded shopper a version. If that version would have shown the same item, I know their real click."* |
 | 4 | 0:55–1:20 | Flagsmith dashboard: `rec_strategy` flag, `smart_ranker_params` JSON, experiment page | *"Flagsmith runs the whole experiment: it splits traffic, the ranker's parameters live in a remote-config flag, and every exposure and click goes into Flagsmith's warehouse."* |
 | 5 | 1:20–1:35 | Terminal: `git tag prereg`, then `20_replay.py --experiment main` running fast with counters | *"I froze my hypothesis and decision rule in a git tag first. The code refuses to look at results before that tag exists. Then 2.7 million rows replay in about thirty seconds."* |
-| 6 | 1:35–1:55 | **Hero:** Validation chart, predicted vs live BTS | *"Does replay actually work? The shop also ran a smart algorithm live that week. My pipeline predicted ⟨IPW⟩; reality was ⟨live⟩. Within ⟨x⟩%."* |
-| 7 | 1:55–2:15 | Flagsmith results page, then the app's Results page with the decision panel | *"The result: the smart ranker is ⟨lift⟩ better, with a 95% interval of ⟨ci⟩. Both pre-registered checks agree, so it ships."* (or the honest "not shown" version) |
+| 6 | 1:35–1:55 | **Hero:** Validation chart, predicted vs live BTS | *"Does replay actually work? The shop also ran a smart algorithm live that week. My pipeline predicted 0.608%; reality was 0.571%. Within 6.5%."* |
+| 7 | 1:55–2:15 | Flagsmith results page, then the app's Results page with the decision panel | *"The result: the smart ranker is 71% better, with a 95% interval of +29% to +113%. Both pre-registered checks agree, so it ships."* |
 | 8 | 2:15–2:32 | Terminal: `41_eval_proof --phase before`, `40_complete_and_ship`, `41 --phase after` with 25/25 | *"Shipping is one API call. Before it, each shopper gets their assigned version; after it, every one gets the winner. Verified with the Flagsmith CLI."* |
 | 9 | 2:32–2:42 | Honesty card: offline replay, impressions not people, Nov 2019, one shop | *"Honest limits: this is recorded traffic, not live, from one shop in 2019, and they're in the README."* |
 | 10 | 2:42–2:45 | Repo URL and "Built with Flagsmith" | *"Replay Lab. Real users, no users required."* |
@@ -250,7 +249,7 @@ Honesty is part of the Track 01 checklist ("results you can explain").
 ---
 
 ## 13. Recording checklist
-- [ ] Live run finished; numbers filled into this doc (search for `⟨`).
+- [x] Live run finished; numbers filled into this doc.
 - [ ] App running with the real results; browser zoom at 125%; dark theme consistent.
 - [ ] Terminal font ≥ 16 pt; no keys visible. `.env` is never opened on screen; check `git status` and the shell history.
 - [ ] Flagsmith dashboard: hide the email and avatar if visible, and close unrelated tabs.

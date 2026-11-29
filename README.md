@@ -37,7 +37,7 @@ flowchart LR
 - Offline replay of recorded traffic, not a live test. One shop, one week in 2019.
 - Each Flagsmith "identity" is one recorded impression, not a person. "Conversion" means click-through.
 - The smart ranker is trained on the BTS log, a separate concurrent traffic split, and evaluated on the randomised arm. It never sees the rows it is tested on.
-- Every result number below is produced by the actual run; until then it is shown as a placeholder `⟨…⟩`.
+- Every result number below is produced by the actual run (2026-11-29).
 
 Full list: [LIMITATIONS.md](LIMITATIONS.md).
 
@@ -69,23 +69,25 @@ Features: `rec_strategy` (variants `smart`, control `"control"`), `validation_po
 
 ## Results
 
-All values are filled from `results/decision.json`, `results/validation.json` and `results/aa_study.json` after the live run. None are estimates.
+All values come from `results/decision.json`, `results/validation.json` and `results/aa_study.json` of the live run on 2026-11-29. None are estimates.
 
 | | Value |
 |---|---|
-| Replayed shoppers per arm (Flagsmith) | ⟨n_control⟩ / ⟨n_smart⟩ |
-| CTR, control (random) | ⟨ctr_control⟩ |
-| CTR, smart | ⟨ctr_smart⟩ |
-| Lift, Flagsmith estimate and 95% interval | ⟨lift⟩ [⟨ci_low⟩, ⟨ci_high⟩] |
-| Lift, block-bootstrap 95% interval (cross-check) | ⟨boot_ci⟩ |
-| Minimum detectable effect (from `power.json`) | ⟨MDE⟩ |
-| Pre-registered decision | ⟨ship smart / not shown⟩, reason: ⟨decision reason⟩ |
-| A/A false-positive rate | ⟨aa_fpr⟩ |
-| Sample-ratio check | ⟨srm_p⟩ |
+| Replayed shoppers per arm (Flagsmith) | 24,791 / 24,719 |
+| CTR, control (random) | 0.41% (101 clicks) |
+| CTR, smart | 0.70% (172 clicks) |
+| Lift, Flagsmith estimate and 95% interval | **+70.8%** [+28.9%, +112.6%] |
+| Lift, block-bootstrap 95% interval (cross-check) | [+32.1%, +123.7%] |
+| Minimum detectable effect (from `power.json`) | +52.7% |
+| Pre-registered decision | **Ship `smart`**, reason: both rules passed (Flagsmith `ci_low` > 0 and the bootstrap interval excludes 0), on counts that reconciled exactly with the local mirror |
+| A/A false-positive rate | 2.7% of 1,000 block permutations had `ci_low > 0`; the Flagsmith A/A interval [−107.5%, +75.8%] spans 0 |
+| Sample-ratio check | p = 0.84 (block sign-flip; naive chi-squared 0.75) |
 
-**Validation** (local IPW estimate of BTS from the random log vs BTS's real live CTR): predicted ⟨IPW CTR⟩ vs live ⟨BTS live CTR⟩, ⟨x⟩% off (target: within 10%). The Flagsmith `bts_replica` replay CTR is shown alongside, descriptive only.
+**Validation** (local IPW estimate of BTS from the random log vs BTS's real live CTR): predicted **0.608%** vs live **0.571%**, **6.5% off** (target: within 10%), and clearly above random (0.418%): V2 and V3 pass. The Flagsmith `bts_replica` replay measured 0.425% (95% Wilson interval 0.309% to 0.586%, n = 8,698), which contains BTS's live CTR on the ALL campaign (0.495%): V1 (descriptive) passes.
 
-![Validation chart](results/validation_chart.png) <!-- appears after the live run -->
+**What the interval rules out:** the lower end, +28.9%, means a lift smaller than about +29% is unlikely given this data. The point estimate (+70.8%) is uncertain; the plausible range is roughly +29% to +113%.
+
+![Validation chart](results/validation_chart.png)
 
 ## Reproduce
 
@@ -121,7 +123,7 @@ Keys live only in `.env` (gitignored; template in `.env.example`).
 
 ## Pre-registration
 
-The analysis plan is in `PREREG.md` (template: [PREREG.template.md](PREREG.template.md)) and is frozen by the git tag `prereg` before any random-log click is read. After the tag nothing about the hypothesis, metric, windows or decision rule changes. Tag commit: ⟨prereg commit SHA, added after tagging⟩.
+The analysis plan is in `PREREG.md` (template: [PREREG.template.md](PREREG.template.md)) and is frozen by the git tag `prereg` before any random-log click is read. After the tag nothing about the hypothesis, metric, windows or decision rule changes. Tag commit: [`986abf0`](https://github.com/YajatGupta07/replay-lab-flagsmith/commit/986abf0245b49e2c86936b1ece0306c23e6de15b).
 
 ## Limitations
 

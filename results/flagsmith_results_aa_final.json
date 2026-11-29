@@ -1,0 +1,58 @@
+{
+  "as_of": "2026-11-29T10:04:25.672187Z",
+  "is_final": true,
+  "last_error_at": null,
+  "payload": {
+    "exposures_timeseries": {
+      "granularity": "hour",
+      "points": [
+        {
+          "bucket": "2026-11-29T08:00:00+00:00",
+          "new_identities": {
+            "control": 2309,
+            "random_b": 2352
+          }
+        }
+      ]
+    },
+    "metrics": [
+      {
+        "conversions_timeseries": {
+          "granularity": "hour",
+          "points": [
+            {
+              "bucket": "2026-11-29T08:00:00+00:00",
+              "converted_identities": {
+                "control": 7,
+                "random_b": 6
+              }
+            }
+          ]
+        },
+        "inference": {
+          "random_b": {
+            "chance_to_win": 0.3672965128708504,
+            "ci_high": 0.757956828172271,
+            "ci_low": -1.075012221758277,
+            "lift": -0.15852769679300296
+          }
+        },
+        "metric_id": 1868,
+        "variants": {
+          "control": {
+            "n": 2309,
+            "sum": 7.0,
+            "sum_squares": 7.0
+          },
+          "random_b": {
+            "n": 2352,
+            "sum": 6.0,
+            "sum_squares": 6.0
+          }
+        }
+      }
+    ],
+    "srm_p_value": null
+  },
+  "refresh_requested_at": "2026-11-29T10:04:28.064328Z"
+}

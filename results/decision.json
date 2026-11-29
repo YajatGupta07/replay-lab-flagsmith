@@ -1,0 +1,64 @@
+{
+  "as_of": "2026-11-29T09:56:43.850537Z",
+  "beta_binomial": 0.99998,
+  "bootstrap_ci": {
+    "ci_high": 1.236682505547326,
+    "ci_low": 0.32062304003177433,
+    "draws_skipped": 0,
+    "draws_used": 2000,
+    "n_blocks": 1007
+  },
+  "code_changed_since_prereg": false,
+  "experiment_started_at": "2026-11-29T09:49:14.066320Z",
+  "flagsmith": {
+    "as_of": "2026-11-29T09:56:43.850537Z",
+    "chance_to_win": 0.9995416718260988,
+    "ci_high": 1.1264968878505428,
+    "ci_low": 0.28936432285080943,
+    "is_final": false,
+    "lift": 0.7079306053506761,
+    "n_control": 24791,
+    "n_treatment": 24719,
+    "sum_control": 101.0,
+    "sum_treatment": 172.0
+  },
+  "formula_matches_flagsmith": true,
+  "prereg_remote_sha": "986abf0245b49e2c86936b1ece0306c23e6de15b",
+  "prereg_sha": "986abf0245b49e2c86936b1ece0306c23e6de15b",
+  "prereg_tag_commit_time": "2026-11-29T14:08:18+05:30",
+  "reason": "both rules passed",
+  "reconcile": {
+    "clicks_match": true,
+    "flagsmith": {
+      "control": {
+        "n": 24791,
+        "sum": 101.0
+      },
+      "smart": {
+        "n": 24719,
+        "sum": 172.0
+      }
+    },
+    "mirror": {
+      "control": {
+        "n": 24791,
+        "sum": 101
+      },
+      "smart": {
+        "n": 24719,
+        "sum": 172
+      }
+    },
+    "n_match": true
+  },
+  "reconciled": true,
+  "results_file": "flagsmith_results_main_2026-11-29T09-56-43-850537Z.json",
+  "rule": "Ship `smart` only if BOTH hold: (1) Flagsmith ci_low > 0 for smart (two-sided 95%); (2) the time-block bootstrap 95% CI for relative lift excludes 0.",
+  "rule_1": true,
+  "rule_2": true,
+  "ship": true,
+  "srm_p": {
+    "block_permutation": 0.8431568431568431,
+    "naive_chi_squared": 0.7462535704769014
+  }
+}
