@@ -1,0 +1,30 @@
+{
+  "completed": true,
+  "counters": {
+    "accepted": 4661,
+    "accepted_by_variant": {
+      "control": 2309,
+      "random_b": 2352
+    },
+    "clicks_by_variant": {
+      "control": 7,
+      "random_b": 6
+    },
+    "evaluated": 9327,
+    "rejected_assigned": 4666,
+    "rejected_prefilter": 361281,
+    "scanned": 370608,
+    "scanned_by_campaign": {
+      "all": 370608
+    }
+  },
+  "identifier_rows": 4661,
+  "last_row_key": [
+    "all",
+    370607
+  ],
+  "last_ts": "2019-11-25T23:59:53.753340+00:00",
+  "mirror_rows": 4661,
+  "started_at": "2026-11-29T08:45:03.944492+00:00",
+  "updated_at": "2026-11-29T08:45:13.467670+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "completed": true,
+  "counters": {
+    "accepted": 49510,
+    "accepted_by_variant": {
+      "control": 24791,
+      "smart": 24719
+    },
+    "clicks_by_variant": {
+      "control": 101,
+      "smart": 172
+    },
+    "evaluated": 97717,
+    "rejected_assigned": 48207,
+    "rejected_prefilter": 2594144,
+    "scanned": 2691861,
+    "scanned_by_campaign": {
+      "all": 1374327,
+      "men": 452949,
+      "women": 864585
+    }
+  },
+  "identifier_rows": 49510,
+  "last_row_key": [
+    "all",
+    1374326
+  ],
+  "last_ts": "2019-11-30T23:59:59.408889+00:00",
+  "mirror_rows": 49510,
+  "started_at": "2026-11-29T09:50:03.292934+00:00",
+  "updated_at": "2026-11-29T09:51:00.088066+00:00"
+}
