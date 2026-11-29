@@ -4,7 +4,7 @@
 
 **Judging weight:** the video is about **25% of the score** ("Demo video: does it clearly show the problem, what you built and how Flagsmith fits in?"). It also shapes how judges perceive the other three criteria: Use of Flagsmith, Impact and Creativity.
 
-> **Status note (2026-11-28):** all code is built (Tasks 1–12, 304 tests). The live run on real data and Flagsmith hasn't happened yet, so every result number below is a **placeholder `⟨…⟩`**, to be filled after the run. Never put a number in the video that the run didn't produce.
+> **Status note (2026-11-28):** all code is built (Tasks 1–12, 307 tests). The live run on real data and Flagsmith hasn't happened yet, so every result number below is a **placeholder `⟨…⟩`**, to be filled after the run. Never put a number in the video that the run didn't produce.
 
 ---
 
@@ -175,7 +175,7 @@ Honesty is part of the Track 01 checklist ("results you can explain").
 - **Validation:** the hero chart.
 
 **Engineering quality**
-- 304 automated tests, test-first, with every task independently reviewed.
+- 307 automated tests, test-first, with every task independently reviewed.
 - Spec, design, amendment and research notes, all committed.
 
 ---
@@ -268,6 +268,6 @@ Honesty is part of the Track 01 checklist ("results you can explain").
 | `docs/superpowers/specs/` | Design, build spec, **amendment 1** (binding) |
 | `docs/research/` | Dataset, Flagsmith internals, replay statistics, hackathon research |
 | `docs/reviews/` | Whole-project review, additions research |
-| `replay_lab/`, `scripts/`, `app/`, `tests/` | The code (304 tests) |
+| `replay_lab/`, `scripts/`, `app/`, `tests/` | The code (307 tests) |
 | `PREREG.template.md` | Pre-registration template |
 | `results/`, `artifacts/` | Filled by the live run (numbers for this doc) |

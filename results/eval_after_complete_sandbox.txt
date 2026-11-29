@@ -1,0 +1,12 @@
+flagsmith eval rec_strategy_sbx after Complete (rollout_decision=variant, option smart), sandbox 1823
+identifier	mirror_variant	value	variant	reason
+sbx-180	control	smart	smart	SPLIT; weight=100.0
+sbx-134	control	smart	smart	SPLIT; weight=100.0
+sbx-542	control	smart	smart	SPLIT; weight=100.0
+sbx-120	control	smart	smart	SPLIT; weight=100.0
+sbx-268	control	smart	smart	SPLIT; weight=100.0
+sbx-575	smart	smart	smart	SPLIT; weight=100.0
+sbx-597	smart	smart	smart	SPLIT; weight=100.0
+sbx-441	smart	smart	smart	SPLIT; weight=100.0
+sbx-467	smart	smart	smart	SPLIT; weight=100.0
+sbx-333	smart	smart	smart	SPLIT; weight=100.0
