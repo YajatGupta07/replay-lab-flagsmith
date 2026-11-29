@@ -1,0 +1,217 @@
+<!doctype html>
+<html><head><meta charset="utf-8">
+<script src="gsap.min.js"></script>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:1920px;height:1080px;overflow:hidden;background:#07070f;font-family:-apple-system,'SF Pro Display','Helvetica Neue',sans-serif;color:#f4f3fa}
+#bg{position:absolute;inset:0;overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(120px);opacity:.55}
+.grid{position:absolute;inset:0;background-image:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:80px 80px}
+.scene{position:absolute;inset:0;opacity:0}
+.brand{position:absolute;top:38px;left:60px;font-size:26px;font-weight:700;color:#d6cfff;z-index:5}
+.brand b{color:#9b7bff}
+.badge{position:absolute;top:34px;right:56px;font-size:21px;color:#c4c0d8;border:1px solid #3d3860;border-radius:999px;padding:10px 22px;background:#12111fcc;z-index:5}
+#cap{position:absolute;left:160px;right:160px;bottom:46px;text-align:center;font-size:36px;line-height:1.35;z-index:6;text-shadow:0 2px 18px #000}
+.k{color:#b49cff;font-weight:700}.g{color:#46e09a;font-weight:700}
+.h1{font-size:150px;font-weight:850;letter-spacing:-4px;display:flex;gap:0}
+.h1 span{display:inline-block}
+.h2{font-size:72px;font-weight:780;letter-spacing:-1.5px}
+.sub{font-size:40px;color:#cdc9de}
+.center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:30px;padding-bottom:120px}
+.chip{background:linear-gradient(160deg,#1f1b3a,#141226);border:1px solid #463f78;border-radius:26px;padding:34px 40px;font-size:30px;color:#d9d5ea;min-width:420px}
+.chip b{display:block;font-size:72px;color:#fff;letter-spacing:-1px}
+.box{position:absolute;background:linear-gradient(160deg,#1f1b3a,#141226);border:2px solid #5a50a0;border-radius:24px;padding:26px;font-size:30px;text-align:center;line-height:1.3;width:330px}
+.wrap{position:absolute;inset:0;transform:scale(.84);transform-origin:50% 12%}
+.card3d{position:absolute;left:50%;top:150px;width:1400px;margin-left:-700px;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 40px 120px #000c,0 0 0 1px #ffffff30;transform-origin:50% 50%}
+.bar{height:46px;background:#ebe9f2;display:flex;align-items:center;gap:10px;padding:0 20px;font-size:20px;color:#5b5870}
+.dot{width:14px;height:14px;border-radius:50%;background:#d0ccdb}
+.card3d img{display:block;width:1400px;height:786px}
+.hl{position:absolute;overflow:visible}
+.hl rect{fill:none;stroke:#ff4fa3;stroke-width:6;filter:drop-shadow(0 0 12px #ff4fa3)}
+.tag{position:absolute;background:#ff4fa3;color:#fff;font-size:30px;font-weight:800;padding:10px 20px;border-radius:12px;white-space:nowrap;box-shadow:0 10px 30px #ff4fa366}
+.pill{position:absolute;font-family:'SF Mono',Menlo,monospace;font-size:30px;background:#0d0c18;border:1px solid #4b4380;color:#b49cff;padding:16px 26px;border-radius:14px}
+.term{position:absolute;right:120px;bottom:170px;width:760px;background:#0b0b14ee;border:1px solid #3d3860;border-radius:18px;padding:26px 30px;font-family:'SF Mono',Menlo,monospace;font-size:24px;line-height:1.6;color:#cfd0e0;box-shadow:0 30px 80px #000b}
+.stamp{position:absolute;left:820px;top:300px;border:10px solid #46e09a;color:#46e09a;font-size:78px;white-space:nowrap;font-weight:900;padding:16px 46px;border-radius:22px;background:#06150ecc;transform:rotate(-8deg)}
+.big{font-size:200px;font-weight:900;letter-spacing:-6px;background:linear-gradient(90deg,#46e09a,#9b7bff);-webkit-background-clip:text;color:transparent}
+.rcard{position:absolute;background:linear-gradient(160deg,#1f1b3a,#141226);border:1px solid #463f78;border-radius:26px;padding:30px 40px}
+.rcard .l{font-size:28px;color:#bdb8d4}.rcard .v{font-size:64px;font-weight:850;margin-top:6px}
+svg text{font-family:-apple-system,'Helvetica Neue',sans-serif}
+</style></head>
+<body>
+<div id="bg"><div class="grid"></div>
+<div class="blob" id="b1" style="width:900px;height:900px;background:#5b2cff;left:-200px;top:-300px"></div>
+<div class="blob" id="b2" style="width:800px;height:800px;background:#ff4fa3;right:-250px;bottom:-350px;opacity:.28"></div>
+<div class="blob" id="b3" style="width:700px;height:700px;background:#1fb5a0;left:700px;top:500px;opacity:.22"></div>
+<canvas id="parts" width="1920" height="1080" style="position:absolute;inset:0"></canvas></div>
+<div class="brand">Replay <b>Lab</b> &nbsp;·&nbsp; Flagsmith Toggle Wars · Track 01</div>
+<div class="badge">Recorded shoppers · Open Bandit Dataset · Nov 2019 · not live users</div>
+
+<!-- 1 title -->
+<div class="scene" id="s1"><div class="center">
+ <div class="h1" id="title"></div>
+ <div class="sub" id="s1sub">A real <span class="k">Flagsmith</span> A/B test on recorded shoppers</div>
+ <div style="font-size:110px;font-weight:850;letter-spacing:-2px" id="s1n">0</div>
+ <div class="sub" style="font-size:30px;margin-top:-20px">recorded shopper impressions</div>
+</div></div>
+
+<!-- 2 data -->
+<div class="scene" id="s2"><div class="center">
+ <div class="h2" id="s2h">Real shoppers. <span class="k">Recorded clicks.</span></div>
+ <div style="display:flex;gap:34px;margin-top:30px">
+  <div class="chip c2"><b id="s2a">0</b>random-policy impressions</div>
+  <div class="chip c2"><b>1 week</b>ZOZOTOWN fashion shop · Nov 2019</div>
+  <div class="chip c2"><b>Random</b>recommendations, uniformly chosen</div>
+ </div>
+ <svg id="dots" width="1500" height="170" style="margin-top:20px"></svg>
+</div></div>
+
+<!-- 3 flow -->
+<div class="scene" id="s3">
+ <div class="h2" style="position:absolute;top:150px;width:100%;text-align:center" id="s3h">How the replay works</div>
+ <svg id="flow" width="1920" height="1080" style="position:absolute;inset:0"></svg>
+ <div class="box f" style="left:110px;top:440px">Recorded row<br><small style="color:#a9a4c4">real shopper · real item</small></div>
+ <div class="box f" style="left:540px;top:440px">Flagsmith assigns<br><b class="k">rec_strategy</b></div>
+ <div class="box f" style="left:970px;top:440px">Same item the shopper saw?</div>
+ <div class="box f" style="left:1430px;top:330px;border-color:#46e09a;background:#0f2a1f">✓ exposure +<br>real click → <b class="g">rec_click</b></div>
+ <div class="box f" style="left:1430px;top:590px;border-color:#5a5675;color:#9d99b3">✕ skip row</div>
+ <div class="sub" style="position:absolute;top:800px;width:100%;text-align:center;font-size:34px" id="s3c">accepted <b class="g" id="s3n">0</b> of 2,691,861 rows</div>
+</div>
+
+<!-- 4,5,7,9 screenshots -->
+<div class="scene" id="s4"><div class="wrap"><div class="card3d"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; app.flagsmith.com · replay-lab · Features</div>
+ <div style="position:relative"><img src="../../docs/demo/assets/fs-features-flags.png">
+ <svg class="hl" width="1400" height="786" style="left:0;top:0"><rect x="364" y="490" width="1022" height="72" rx="14"/></svg>
+ <div class="tag" style="left:364px;top:578px">one multivariate flag · random vs smart</div></div></div></div></div>
+
+<div class="scene" id="s5"><div class="wrap"><div class="card3d"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; app.flagsmith.com · Experiments · Smart ranker vs random</div>
+ <div style="position:relative"><img src="../../docs/demo/assets/fs-main-hypothesis.png">
+ <svg class="hl" width="1400" height="786" style="left:0;top:0"><rect x="360" y="258" width="1030" height="150" rx="14"/></svg>
+ <div class="tag" style="left:360px;top:420px">hypothesis carries the prereg commit</div></div></div></div>
+ <div class="pill" id="s5pill" style="left:200px;top:880px">$ git tag prereg &nbsp;→ <span id="sha"></span></div></div>
+
+<!-- 6 validation chart -->
+<div class="scene" id="s6">
+ <div class="h2" style="position:absolute;top:140px;left:180px;font-size:60px" id="s6h">Does replay predict reality?</div>
+ <svg id="val" width="1920" height="1080" style="position:absolute;inset:0"></svg>
+ <div style="position:absolute;right:110px;top:300px;text-align:right" id="s6big"><div class="big" style="font-size:170px"><span id="s6n">0.0</span>%</div><div class="sub" style="font-size:34px">off the live truth · target ±10%</div></div>
+</div>
+
+<div class="scene" id="s7"><div class="wrap"><div class="card3d"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; app.flagsmith.com · Experiments · Results</div>
+ <div style="position:relative"><img src="../../docs/demo/assets/fs-main-results.png">
+ <svg class="hl" width="1400" height="786" style="left:0;top:0"><rect id="r7a" x="1124" y="216" width="246" height="128" rx="14"/><rect id="r7b" x="656" y="620" width="590" height="62" rx="14"/></svg>
+ <div class="tag" id="t7" style="left:1000px;top:356px">+70.8% lift · Flagsmith</div></div></div></div></div>
+
+<!-- 8 decision -->
+<div class="scene" id="s8">
+ <div class="h2" style="position:absolute;top:140px;left:180px;font-size:60px">The pre-registered decision</div>
+ <div class="rcard" style="left:180px;top:270px;width:770px;height:330px">
+  <div class="l">Clicks per arm</div>
+  <div style="display:flex;align-items:flex-end;gap:60px;height:220px;margin-top:10px">
+   <div style="text-align:center"><div id="barC" style="width:150px;height:0;background:#6b6790;border-radius:12px 12px 0 0"></div><div style="font-size:26px;color:#bdb8d4;margin-top:8px">random</div></div>
+   <div style="text-align:center"><div id="barT" style="width:150px;height:0;background:linear-gradient(#46e09a,#1fb57a);border-radius:12px 12px 0 0"></div><div style="font-size:26px;color:#bdb8d4;margin-top:8px">smart</div></div>
+   <div style="font-size:64px;font-weight:850;white-space:nowrap"><span id="nC">0</span> <span style="color:#777">vs</span> <span class="g" id="nT">0</span></div>
+  </div></div>
+ <div class="rcard" style="left:980px;top:270px;width:760px;height:150px"><div class="l">Rule 1 · Flagsmith 95% interval</div><div class="v" style="font-size:52px">+28.9% … +112.6% <span class="g ck">✓</span></div></div>
+ <div class="rcard" style="left:980px;top:450px;width:760px;height:150px"><div class="l">Rule 2 · our block bootstrap</div><div class="v" style="font-size:52px">+32.1% … +123.7% <span class="g ck">✓</span></div></div>
+ <div class="rcard" style="left:180px;top:640px;width:1560px;height:110px;display:flex;align-items:center;gap:30px" id="s8m"><div class="v" style="font-size:44px;margin:0">Flagsmith counts = local log, <span class="g">exactly</span> · 24,791 / 24,719 identities</div></div>
+</div>
+
+<div class="scene" id="s9"><div class="card3d" style="width:1100px;margin-left:-860px;top:200px"><div class="bar"><span class="dot"></span><span class="dot"></span><span class="dot"></span>&nbsp; app.flagsmith.com · Experiments</div>
+ <img src="../../docs/demo/assets/fs-experiments-completed.png" style="width:1100px;height:618px"></div>
+ <div class="term" id="term"></div>
+ <div class="stamp" id="stamp">SHIPPED: smart</div></div>
+
+<!-- 10 close -->
+<div class="scene" id="s10"><div class="center">
+ <div class="h1" style="font-size:130px">Replay Lab</div>
+ <div class="sub">Test with real behaviour, <span class="k">before</span> real users.</div>
+ <div class="sub" style="font-size:34px;color:#b49cff;margin-top:30px">github.com/YajatGupta07/replay-lab-flagsmith</div>
+</div></div>
+
+<div id="cap"></div>
+
+<script>
+const T = window.TIMELINE;   // [{start, dur, cap}] injected by build.py
+const tl = gsap.timeline({paused:true});
+const fx = (n, end, dec=0, sep=true) => { const o={v:0}; return [o, () => { const v=o.v.toFixed(dec); document.getElementById(n).textContent = sep ? Number(v).toLocaleString('en-US',{minimumFractionDigits:dec,maximumFractionDigits:dec}) : v; }]; };
+const count = (id, end, at, d=1.6, dec=0) => { const [o,u]=fx(id,end,dec); u(); tl.to(o,{v:end,duration:d,ease:'power2.out',onUpdate:u},at); };
+const total = T[T.length-1].start + T[T.length-1].dur;
+// background drift
+tl.to('#b1',{x:500,y:250,duration:total,ease:'sine.inOut'},0).to('#b2',{x:-600,y:-200,duration:total,ease:'sine.inOut'},0).to('#b3',{x:-500,y:-300,scale:1.4,duration:total,ease:'sine.inOut'},0);
+// captions + scene in/out
+T.forEach((s,i) => {
+  const el = '#s'+(i+1), a = s.start, b = s.start + s.dur;
+  tl.set('#cap',{innerHTML:s.cap},a).fromTo('#cap',{opacity:0,y:20},{opacity:1,y:0,duration:.5},a+.2);
+  tl.fromTo(el,{opacity:0},{opacity:1,duration:.5},a);
+  if (i < T.length-1) tl.to(el,{opacity:0,duration:.45},b-.45).to('#cap',{opacity:0,duration:.3},b-.35);
+});
+const S = i => T[i-1].start;
+// 1 title
+'Replay Lab'.split('').forEach(c => { const sp=document.createElement('span'); sp.textContent=c===' '?' ':c; document.getElementById('title').appendChild(sp); });
+tl.from('#title span',{y:140,opacity:0,rotate:8,stagger:.05,duration:.8,ease:'back.out(1.8)'},S(1)+.1)
+  .from('#s1sub',{y:30,opacity:0,duration:.6},S(1)+.8).from('#s1n',{scale:.6,opacity:0,duration:.5},S(1)+1.2);
+count('s1n',2691861,S(1)+1.2,3.2);
+tl.to('#s1 .center',{scale:1.06,duration:T[0].dur,ease:'none'},S(1));
+// 2 data
+tl.from('#s2h',{y:-40,opacity:0,duration:.6},S(2)+.1).from('.c2',{y:80,opacity:0,stagger:.25,duration:.7,ease:'back.out(1.6)'},S(2)+.5);
+count('s2a',2691861,S(2)+.6,2.2);
+const dots=document.getElementById('dots'); const ND=300;
+for(let i=0;i<ND;i++){ const c=document.createElementNS('http://www.w3.org/2000/svg','circle'); c.setAttribute('cx',15+(i%60)*24.7); c.setAttribute('cy',20+Math.floor(i/60)*32); c.setAttribute('r',8); c.setAttribute('fill', i%37===11?'#46e09a':'#3b3566'); c.setAttribute('class','d'); dots.appendChild(c);}
+tl.from('#dots .d',{opacity:0,scale:0,transformOrigin:'50% 50%',stagger:{each:.008,from:'random'},duration:.3},S(2)+2.2);
+// 3 flow
+const flow=document.getElementById('flow'); const NS='http://www.w3.org/2000/svg';
+const line=(x1,y1,x2,y2)=>{const l=document.createElementNS(NS,'path'); l.setAttribute('d',`M${x1} ${y1} L${x2} ${y2}`); l.setAttribute('stroke','#7d66ff'); l.setAttribute('stroke-width','5'); l.setAttribute('fill','none'); l.setAttribute('class','fl'); flow.appendChild(l); const L=Math.hypot(x2-x1,y2-y1); l.style.strokeDasharray=L; l.style.strokeDashoffset=L; return l;};
+const segs=[[440,520,540,520],[870,520,970,520],[1300,500,1430,410],[1300,540,1430,660]];
+segs.forEach(s=>line(...s));
+tl.from('#s3h',{y:-40,opacity:0,duration:.6},S(3)+.1).from('#s3 .f',{y:60,opacity:0,scale:.9,stagger:.35,duration:.6,ease:'back.out(1.5)'},S(3)+.4)
+  .to('#flow .fl',{strokeDashoffset:0,stagger:.35,duration:.5},S(3)+.8).from('#s3c',{opacity:0,y:20,duration:.5},S(3)+2.6);
+for(let k=0;k<14;k++){ const p=document.createElementNS(NS,'circle'); p.setAttribute('r',11); const ok=k%3===0; p.setAttribute('fill',ok?'#46e09a':'#b49cff'); flow.appendChild(p);
+  const t0=S(3)+2.4+k*0.55; gsap.set(p,{attr:{cx:440,cy:520},opacity:0});
+  tl.to(p,{opacity:1,duration:.1},t0).to(p,{attr:{cx:1300},duration:1.1,ease:'none'},t0).to(p,{attr:{cx:1430,cy:ok?410:660},duration:.5,ease:'power1.in'},t0+1.1).to(p,{opacity:0,duration:.2},t0+1.6);}
+count('s3n',49510,S(3)+2.6,T[2].dur-3.4);
+// screenshot scenes: 3D fly-in + slow push + highlight draw
+const shotFx=(i,hlSel,tagSel,push)=>{ const a=S(i), c=`#s${i} .card3d`;
+  tl.fromTo(c,{rotateY:-24,rotateX:8,z:-300,x:-260,opacity:0,transformPerspective:1600},{rotateY:0,rotateX:0,z:0,x:0,opacity:1,duration:1.1,ease:'power3.out'},a+.05)
+    .to(c,{scale:push,duration:T[i-1].dur-1.2,ease:'sine.inOut'},a+1.1);
+  document.querySelectorAll(hlSel).forEach((r,j)=>{const L=2*(+r.getAttribute('width')+ +r.getAttribute('height')); r.style.strokeDasharray=L; r.style.strokeDashoffset=L; tl.to(r,{strokeDashoffset:0,duration:.8,ease:'power2.inOut'},a+1.3+j*2.2);});
+  if(tagSel) tl.from(tagSel,{scale:0,opacity:0,transformOrigin:'0% 0%',duration:.5,ease:'back.out(2)'},a+2.0);
+};
+shotFx(4,'#s4 rect','#s4 .tag',1.12); gsap.set('#s4 .card3d',{transformOrigin:'60% 70%'});
+shotFx(5,'#s5 rect','#s5 .tag',1.1); gsap.set('#s5 .card3d',{transformOrigin:'60% 35%'});
+const sha='986abf0245b4…'; const so={n:0}; tl.from('#s5pill',{x:-80,opacity:0,duration:.5},S(5)+3.2).to(so,{n:sha.length,duration:1.2,ease:'none',onUpdate:()=>document.getElementById('sha').textContent=sha.slice(0,Math.round(so.n))},S(5)+3.5);
+shotFx(7,'#s7 rect','#t7',1.08); gsap.set('#s7 .card3d',{transformOrigin:'75% 40%'});
+// 6 validation chart (numbers from validation.json via window.V)
+const V=window.V, val=document.getElementById('val'); const X=x=>560+(x-0.30)/(0.70-0.30)*760;
+const mk=(tag,at)=>{const e=document.createElementNS(NS,tag); Object.entries(at).forEach(([k,v])=>e.setAttribute(k,v)); val.appendChild(e); return e;};
+mk('line',{x1:X(.3),x2:X(.7),y1:760,y2:760,stroke:'#55507a','stroke-width':2,class:'ax'});
+[.3,.4,.5,.6,.7].forEach(t=>{mk('text',{x:X(t),y:800,'text-anchor':'middle',fill:'#9d99b3','font-size':26,class:'ax'}).textContent=t.toFixed(1)+'%';});
+const band=mk('rect',{x:X(V.truth*0.9),y:330,width:X(V.truth*1.1)-X(V.truth*0.9),height:400,fill:'#46e09a',opacity:.14,rx:10});
+mk('text',{x:X(V.truth),y:315,'text-anchor':'middle',fill:'#46e09a','font-size':24,class:'bl'}).textContent='live truth ±10%';
+const rows=[['Random, live',V.rnd,V.rndLo,V.rndHi,'#8c88a8',420],['BTS live (truth)',V.truth,V.truthLo,V.truthHi,'#ffffff',540],['Predicted by replay',V.pred,V.predLo,V.predHi,'#b49cff',660]];
+rows.forEach(([lab,v,lo,hi,col,y],j)=>{ mk('text',{x:520,y:y+9,'text-anchor':'end',fill:'#e6e3f2','font-size':30,class:'rl'}).textContent=lab;
+  const ln=mk('line',{x1:X(lo),x2:X(hi),y1:y,y2:y,stroke:col,'stroke-width':6,'stroke-linecap':'round'});
+  const c=mk('circle',{cx:X(v),cy:y,r:18,fill:col,stroke:'#07070f','stroke-width':4});
+  const tx=mk('text',{x:X(v),y:y-34,'text-anchor':'middle',fill:col,'font-size':30,'font-weight':800}); tx.textContent=v.toFixed(3)+'%';
+  const at=S(6)+1.0+j*0.9; tl.from(c,{attr:{cy:y-260},opacity:0,duration:.8,ease:'bounce.out'},at).from(ln,{opacity:0,duration:.4},at+.6).from(tx,{opacity:0,y:-15,duration:.4},at+.6);});
+tl.from('#s6h',{y:-30,opacity:0,duration:.6},S(6)+.1).from('#val .ax',{opacity:0,duration:.6},S(6)+.4).from('#val .rl',{x:-40,opacity:0,stagger:.2,duration:.5},S(6)+.6)
+  .from(band,{attr:{height:0,y:530},duration:.9,ease:'power2.out'},S(6)+3.8).from('#val .bl',{opacity:0,duration:.4},S(6)+4.4)
+  .from('#s6big',{x:120,opacity:0,duration:.7,ease:'back.out(1.6)'},S(6)+5.0);
+count('s6n',V.off,S(6)+5.0,1.6,1);
+// 8 decision
+const bo={c:0,t:0}; tl.to(bo,{c:101,t:172,duration:1.8,ease:'power2.out',onUpdate:()=>{document.getElementById('barC').style.height=(bo.c/172*190)+'px';document.getElementById('barT').style.height=(bo.t/172*190)+'px';document.getElementById('nC').textContent=Math.round(bo.c);document.getElementById('nT').textContent=Math.round(bo.t);}},S(8)+.6);
+tl.from('#s8 .rcard',{y:60,opacity:0,stagger:.3,duration:.6,ease:'back.out(1.4)'},S(8)+.2).from('#s8 .ck',{scale:0,opacity:0,transformOrigin:'50% 50%',stagger:.6,duration:.4,ease:'back.out(3)'},S(8)+3.0)
+  .fromTo('#s8m',{boxShadow:'0 0 0 0 #46e09a00'},{boxShadow:'0 0 60px 6px #46e09a55',duration:.8,yoyo:true,repeat:1},S(8)+4.5);
+// 9 ship
+tl.fromTo('#s9 .card3d',{rotateY:20,x:-200,opacity:0,transformPerspective:1600},{rotateY:0,x:0,opacity:1,duration:1,ease:'power3.out'},S(9)+.05)
+  .fromTo('#stamp',{scale:3,opacity:0,rotate:-20},{scale:1,opacity:1,rotate:-8,duration:.45,ease:'power4.in'},S(9)+1.0)
+  .fromTo('#s9 .card3d',{x:0},{x:12,duration:.05,yoyo:true,repeat:5},S(9)+1.45)
+  .from('#term',{y:60,opacity:0,duration:.6},S(9)+1.8);
+const lines=['$ flagsmith eval rec_strategy (after Complete)','smart  smart  smart  smart  smart …','50/50 returned smart','RESULT: PASS ✓'];
+const to={n:0}; const full=lines.join('\n'); tl.to(to,{n:full.length,duration:2.4,ease:'none',onUpdate:()=>{document.getElementById('term').innerHTML=full.slice(0,Math.round(to.n)).replace(/\n/g,'<br>').replace('RESULT: PASS ✓','<span class="g">RESULT: PASS ✓</span>');}},S(9)+2.2);
+// 10 close
+tl.from('#s10 .h1',{scale:.7,opacity:0,duration:.8,ease:'back.out(1.6)'},S(10)+.1).from('#s10 .sub',{y:30,opacity:0,stagger:.3,duration:.6},S(10)+.6).to('#s10',{opacity:0,duration:.6},total-.6).to('#cap',{opacity:0,duration:.4},total-.6);
+// particles: drifting "shoppers"
+const cv=document.getElementById('parts'), cx=cv.getContext('2d'); const P=[...Array(70)].map((_,i)=>({x:(i*397)%1920,y:(i*613)%1080,vx:((i*7)%13-6)*4,vy:((i*11)%9-4)*3,r:1.5+(i%4)}));
+window.seek = t => { tl.seek(t,false); cx.clearRect(0,0,1920,1080); P.forEach(p=>{const x=((p.x+p.vx*t)%1920+1920)%1920, y=((p.y+p.vy*t)%1080+1080)%1080; cx.fillStyle='rgba(180,156,255,0.35)'; cx.beginPath(); cx.arc(x,y,p.r,0,7); cx.fill();}); };
+window.TOTAL = total; window.ready = true;
+</script></body></html>

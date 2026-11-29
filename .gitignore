@@ -14,3 +14,5 @@ research_notes/
 .tmp/
 docs/demo/video/build/
 docs/demo/video/*.mp4
+tools/demo_video/node_modules/
+tools/demo_video/render.html
