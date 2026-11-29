@@ -105,8 +105,8 @@ class FakeAPI:
     """Fake management API with per-experiment state. Like real Flagsmith, refresh answers 400 once an
     experiment is completed; results become final `final_after` polls after Complete."""
 
-    def __init__(self, status="running", final_after=1):
-        self.default, self.final_after = status, final_after
+    def __init__(self, status="running", final_after=1, refresh_400=False):
+        self.default, self.final_after, self.refresh_400 = status, final_after, refresh_400
         self.status_of, self.polls_of = {}, {}
         self.completed, self.refreshes, self.polls = [], 0, 0
 
@@ -119,7 +119,7 @@ class FakeAPI:
 
     def refresh_results(self, key, eid):
         self.refreshes += 1
-        if self.get_experiment(key, eid)["status"] == "completed":
+        if self.refresh_400 and self.get_experiment(key, eid)["status"] == "completed":
             from replay_lab.flagsmith_api import FlagsmithAPIError
             raise FlagsmithAPIError(400, "results are final")
         return 202
@@ -176,14 +176,15 @@ def test_script40_refuses_without_passing_before_proof(env):
     assert api.completed == []
 
 
-def test_script40_completes_and_saves_final_without_refresh(env):
-    """C1: after Complete, refresh answers 400, so script 40 must only poll GET results."""
+@pytest.mark.parametrize("refresh_400", [False, True])
+def test_script40_completes_refreshes_once_and_saves_final(env, refresh_400):
+    """Live: after Complete, results finalise only after one refresh POST (202); a 400 is tolerated."""
     (config.RESULTS_DIR / "eval_proof_before.txt").write_text("x\nRESULT: PASS\n")
-    s40, api = _load("40_complete_and_ship"), FakeAPI(final_after=3)
+    s40, api = _load("40_complete_and_ship"), FakeAPI(final_after=3, refresh_400=refresh_400)
     seen = []
     s40.main(api=api, sleep=seen.append)
     assert api.completed == [(1, "variant", 33), (2, "control", None), (3, "control", None)]
-    assert api.refreshes == 0 and seen  # polled with sleeps, never POSTed a refresh
+    assert api.refreshes == 3 and seen  # one refresh per run, then polled with sleeps
     for run in ("main", "validation", "aa"):
         assert json.loads((config.RESULTS_DIR / f"flagsmith_results_{run}_final.json").read_text())["is_final"]
 

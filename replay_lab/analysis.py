@@ -46,6 +46,7 @@ from scipy.stats import chi2, norm
 
 from replay_lab import config, guards
 from replay_lab.artifacts import write_json
+from replay_lab.flagsmith_api import FlagsmithAPIError
 from replay_lab.policies import BTSReplica, RowContext
 from replay_lab.stats import (ArmStats, Z_95, _block_sums, beta_binomial_prob, block_bootstrap_lift_detail,
                               block_ids, flagsmith_inference, srm_pvalue)
@@ -90,17 +91,26 @@ def refresh_and_wait(api, env_key: str, exp_id: int, poll_s: float = 30, timeout
 
 def wait_for_final(api, env_key: str, exp_id: int, poll_s: float = 60, timeout_s: float = 1800,
                    sleep=time.sleep) -> dict:
-    """Poll GET results (no refresh POST) until `is_final` is true; raise TimeoutError otherwise.
+    """Poll GET results until `is_final` is true; raise TimeoutError otherwise.
 
-    After Complete, Flagsmith computes the final results by itself and answers 400 to
-    `results/refresh/`, so polling is the only correct way to wait (review-2 C1). As in
+    Live sandbox rehearsal (2026-11-29): after Complete, Flagsmith Cloud left results non-final for
+    25+ minutes until one `results/refresh/` POST (accepted with 202), then finalised within
+    seconds. So if the first GET is not final, request one refresh (again on a later poll if it
+    was throttled with 429); a 400 ("already final") just means keep polling. As in
     refresh_and_wait, time is counted from the sleeps requested.
     """
-    waited = 0.0
+    waited, refreshed = 0.0, False
     while True:
         res = api.get_results(env_key, exp_id)
         if res is not None and res.get("is_final"):
             return res
+        if not refreshed:
+            try:
+                refreshed = api.refresh_results(env_key, exp_id) == 202
+            except FlagsmithAPIError as e:
+                if e.status != 400:
+                    raise
+                refreshed = True
         if waited + poll_s > timeout_s:
             raise TimeoutError(f"results not final within {timeout_s}s")
         sleep(poll_s)

@@ -288,3 +288,33 @@ def test_pooled_ipw_two_campaigns_with_different_k(tmp_path, monkeypatch, prereg
     assert rep["campaigns_pooled"] == ["all", "men"] and "pooling_note" in rep
     assert rep["ctr_random_pooled"]["est"] == pytest.approx(clicks / rows)
     assert rep["ipw_bts"]["est"] == pytest.approx(clicks / rows)
+
+
+def test_wait_for_final_retries_refresh_after_429_then_stops():
+    class API:
+        def __init__(self):
+            self.codes, self.refreshes, self.gets = [429, 202], 0, 0
+
+        def refresh_results(self, env, exp):
+            self.refreshes += 1
+            return self.codes.pop(0)
+
+        def get_results(self, env, exp):
+            self.gets += 1
+            return {"as_of": "t", "is_final": self.gets >= 4}
+    api = API()
+    assert analysis.wait_for_final(api, "env", 1, sleep=lambda s: None)["is_final"]
+    assert api.refreshes == 2  # 429 retried once, then no more refreshes after the 202
+
+
+def test_wait_for_final_reraises_unexpected_refresh_error():
+    from replay_lab.flagsmith_api import FlagsmithAPIError
+
+    class API:
+        def get_results(self, env, exp):
+            return {"is_final": False}
+
+        def refresh_results(self, env, exp):
+            raise FlagsmithAPIError(500, "boom")
+    with pytest.raises(FlagsmithAPIError):
+        analysis.wait_for_final(API(), "env", 1, sleep=lambda s: None)
