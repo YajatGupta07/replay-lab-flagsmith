@@ -12,3 +12,5 @@ research_notes/
 .env.*.tmp
 *.tmp/
 .tmp/
+docs/demo/video/build/
+docs/demo/video/*.mp4
